@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apex 启动项助手</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="data/options.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1 id="appTitle">Apex 启动项助手</h1>
+      <p id="appSub" class="muted"></p>
+    </div>
+    <button id="langBtn" type="button" class="lang-btn">EN</button>
+  </header>
+
+  <main class="layout">
+    <section class="options-col" aria-labelledby="appTitle">
+      <div class="toolbar">
+        <input id="search" type="search" autocomplete="off" spellcheck="false">
+        <div class="toggles">
+          <label><input id="chkExpert" type="checkbox"> <span id="lblExpert"></span></label>
+          <label><input id="chkOnlySelected" type="checkbox"> <span id="lblOnlySelected"></span></label>
+          <label><input id="chkReference" type="checkbox"> <span id="lblReference"></span></label>
+        </div>
+      </div>
+      <div id="list"></div>
+    </section>
+
+    <aside class="side-col">
+      <div class="panel output-panel">
+        <div class="panel-head">
+          <h2 id="outputTitle"></h2>
+          <span id="count" class="muted small"></span>
+        </div>
+        <textarea id="output" readonly rows="4" spellcheck="false"></textarea>
+        <div class="btn-row">
+          <button id="copyBtn" type="button" class="primary"></button>
+          <button id="clearBtn" type="button"></button>
+        </div>
+        <p id="copyMsg" class="warn small" role="status"></p>
+        <div id="invalid" class="warn small"></div>
+        <h3 id="howTitle"></h3>
+        <ol id="howSteps" class="small"></ol>
+        <p id="safety" class="safety small"></p>
+      </div>
+
+      <div class="panel">
+        <h2 id="importTitle"></h2>
+        <p id="importHint" class="muted small"></p>
+        <textarea id="importText" rows="3" spellcheck="false"></textarea>
+        <div class="btn-row"><button id="importBtn" type="button"></button></div>
+        <div id="importReport"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer small muted">
+    <p id="footerData"></p>
+    <p id="footerNote"></p>
+  </footer>
+</body>
+</html>

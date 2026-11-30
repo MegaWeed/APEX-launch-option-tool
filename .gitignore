@@ -1,0 +1,7 @@
+# Desktop build output and local state
+dist/
+bin/
+.tmp/
+.storage/
+*.exe
+node_modules/
