@@ -768,11 +768,11 @@ add("+reticle_color", "准星颜色", "设置准星颜色，写法是 +reticle_c
                {"value": "255 255 255", "label_zh": "白色", "label_en": "White"}]},
     confidence="low",
     note="游戏程序里确认有 reticle_color 这个变量。超出 0–255 的写法（如 -255、1255）是社区用来让颜色更“亮”的技巧，出自 GamersDecide（2023-05），没有找到实测对比。"
-         "EA 论坛有玩家报告过准星颜色每次启动被重置的 bug，启动项写入的值也可能被游戏设置覆盖。注意：网上流传的 +reticle 2147483648 在程序里没有这个变量，不起作用。",
+         "EA 论坛有玩家报告过准星颜色每次启动被重置的 bug，启动项写入的值也可能被游戏设置覆盖。另见下面的 +reticle。",
     name_en="Reticle color",
     desc_en="Sets the reticle (crosshair) color as +reticle_color \"R G B\" (red, green and blue separated by spaces).",
     note_en="reticle_color is confirmed in the game binary. Values outside 0–255 (like -255 or 1255) are a community trick to make the color 'brighter', from GamersDecide (2023-05); no tested comparison found. "
-            "EA forum players have reported a bug where the reticle color resets on every launch, and the game settings may override the launch-option value. Note: the +reticle 2147483648 seen online isn't a variable in the binary and does nothing.")
+            "EA forum players have reported a bug where the reticle color resets on every launch, and the game settings may override the launch-option value. See also +reticle below.")
 
 # ── 2026-12-02：游戏设置文件（settings.cfg / videoconfig.txt）里常见、Steam 正式版程序里确认存在的变量 ──
 SET_ZH = "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。"
@@ -855,6 +855,18 @@ for name, zh, en in [("mat_fullbright", "全亮模式", "Fullbright"), ("fog_ena
         note_en="Exists in the Steam binary. Not selectable; the importer only warns you to remove it.")
     find("+" + name)["risk"]["note_en"] = ("Affects visibility or sound positioning, which counts as cheating. Retail servers usually lock these; "
                                            "forcing them may get flagged by anti-cheat. Don't use.")
+SOURCES.append({"id": "user_report_reticle", "type": "community", "publisher": "本项目作者实测反馈",
+    "title": "+reticle 2147483648 启动后准星有变化（未记录具体效果）", "url": None, "date": "2026-12-02"})
+add("+reticle", "准星（reticle）", "社区流传的准星启动项，常见写法是 +reticle 2147483648。",
+    "display", "disputed", "advanced", ["user_report_reticle", "ea_forum_reticle_bug", "steam_binary_scan"],
+    value={"kind": "int", "examples": [2147483648]}, confidence="low",
+    note="没有找到任何公开资料说明它的作用，但实测启动后准星确实有变化。奇怪的是，Steam 正式版程序里搜不到 reticle 这个单独的变量名（只有 reticle_color），"
+         "所以生效的原理不明，可能是游戏把它匹配到了别的变量。2147483648 正好是 2 的 31 次方，EA 论坛有玩家报告准星颜色被重置成 -2147483648 的 bug，可能有关。"
+         "效果和副作用都没有验证，不想要了删掉即可恢复。",
+    name_en="Reticle", desc_en="A community reticle launch option, usually written as +reticle 2147483648.",
+    note_en="No public documentation of what it does, but in testing the reticle does change after launch. Oddly, the Steam binary has no standalone variable named reticle "
+            "(only reticle_color), so why it works is unknown; the game may match it to another variable. 2147483648 is exactly 2^31, and EA forum players have reported "
+            "a bug where the reticle color resets to -2147483648, which may be related. Effect and side effects are unverified; remove it to go back.")
 upd("+cl_showpos", status="community_working", confidence="medium")
 for o in opts:
     if o["category"].startswith("cvar") and SCAN_SRC not in o["sources"] and o["flag"][1:] in BIN:

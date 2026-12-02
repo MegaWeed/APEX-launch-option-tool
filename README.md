@@ -55,7 +55,7 @@
 
 ### 数据从哪来
 
-清单在 `data/apex_launch_options.json`，共 343 项。来源包括：
+清单在 `data/apex_launch_options.json`，共 344 项。来源包括：
 
 - EA 官方帮助页（`+fps_max`）
 - Respawn 随游戏安装的 LiveAPI 说明文档
@@ -129,7 +129,7 @@ Only `+fps_max` and the LiveAPI options are officially documented today. Apex ha
 
 ### Where the data comes from
 
-The list lives in `data/apex_launch_options.json` (343 options). Sources:
+The list lives in `data/apex_launch_options.json` (344 options). Sources:
 
 - EA's help page (`+fps_max`)
 - Respawn's LiveAPI documentation that ships with the game

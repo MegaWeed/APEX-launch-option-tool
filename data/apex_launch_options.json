@@ -7513,7 +7513,7 @@
         "level": "low"
       },
       "exclusive_group": null,
-      "notes_zh": "游戏程序里确认有 reticle_color 这个变量。超出 0–255 的写法（如 -255、1255）是社区用来让颜色更“亮”的技巧，出自 GamersDecide（2023-05），没有找到实测对比。EA 论坛有玩家报告过准星颜色每次启动被重置的 bug，启动项写入的值也可能被游戏设置覆盖。注意：网上流传的 +reticle 2147483648 在程序里没有这个变量，不起作用。",
+      "notes_zh": "游戏程序里确认有 reticle_color 这个变量。超出 0–255 的写法（如 -255、1255）是社区用来让颜色更“亮”的技巧，出自 GamersDecide（2023-05），没有找到实测对比。EA 论坛有玩家报告过准星颜色每次启动被重置的 bug，启动项写入的值也可能被游戏设置覆盖。另见下面的 +reticle。",
       "sources": [
         "gamersdecide",
         "ea_forum_reticle_bug",
@@ -7521,7 +7521,7 @@
       ],
       "name_en": "Reticle color",
       "description_en": "Sets the reticle (crosshair) color as +reticle_color \"R G B\" (red, green and blue separated by spaces).",
-      "notes_en": "reticle_color is confirmed in the game binary. Values outside 0–255 (like -255 or 1255) are a community trick to make the color 'brighter', from GamersDecide (2023-05); no tested comparison found. EA forum players have reported a bug where the reticle color resets on every launch, and the game settings may override the launch-option value. Note: the +reticle 2147483648 seen online isn't a variable in the binary and does nothing.",
+      "notes_en": "reticle_color is confirmed in the game binary. Values outside 0–255 (like -255 or 1255) are a community trick to make the color 'brighter', from GamersDecide (2023-05); no tested comparison found. EA forum players have reported a bug where the reticle color resets on every launch, and the game settings may override the launch-option value. See also +reticle below.",
       "found_in_s30_binary": true,
       "found_in_steam_binary": true
     },
@@ -9463,6 +9463,40 @@
       "notes_en": "Exists in the Steam binary. Not selectable; the importer only warns you to remove it.",
       "found_in_s30_binary": true,
       "found_in_steam_binary": true
+    },
+    {
+      "id": "reticle",
+      "flag": "+reticle",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "准星（reticle）",
+      "description_zh": "社区流传的准星启动项，常见写法是 +reticle 2147483648。",
+      "category": "display",
+      "value": {
+        "kind": "int",
+        "examples": [
+          2147483648
+        ]
+      },
+      "syntax": "{flag} {value}",
+      "status": "disputed",
+      "confidence": "low",
+      "ui_tier": "advanced",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "没有找到任何公开资料说明它的作用，但实测启动后准星确实有变化。奇怪的是，Steam 正式版程序里搜不到 reticle 这个单独的变量名（只有 reticle_color），所以生效的原理不明，可能是游戏把它匹配到了别的变量。2147483648 正好是 2 的 31 次方，EA 论坛有玩家报告准星颜色被重置成 -2147483648 的 bug，可能有关。效果和副作用都没有验证，不想要了删掉即可恢复。",
+      "sources": [
+        "user_report_reticle",
+        "ea_forum_reticle_bug",
+        "steam_binary_scan"
+      ],
+      "name_en": "Reticle",
+      "description_en": "A community reticle launch option, usually written as +reticle 2147483648.",
+      "notes_en": "No public documentation of what it does, but in testing the reticle does change after launch. Oddly, the Steam binary has no standalone variable named reticle (only reticle_color), so why it works is unknown; the game may match it to another variable. 2147483648 is exactly 2^31, and EA forum players have reported a bug where the reticle color resets to -2147483648, which may be related. Effect and side effects are unverified; remove it to go back.",
+      "found_in_s30_binary": false,
+      "found_in_steam_binary": false
     },
     {
       "id": "allowdebug",
@@ -12035,6 +12069,14 @@
       "title": "Reticle changes to black every launch",
       "url": "https://forums.ea.com/idea/apex-legends-bug-reports-en/reticle-changes-to-black-every-launch/11875084",
       "date": "约 2025"
+    },
+    {
+      "id": "user_report_reticle",
+      "type": "community",
+      "publisher": "本项目作者实测反馈",
+      "title": "+reticle 2147483648 启动后准星有变化（未记录具体效果）",
+      "url": null,
+      "date": "2026-12-02"
     }
   ],
   "status_legend_en": {
