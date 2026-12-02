@@ -1,10 +1,10 @@
 {
   "applicationId": "local.apexlaunchhelper",
   "applicationName": "Apex Launch Options Helper",
-  "version": "1.0.0",
-  "author": "APEX app",
+  "version": "1.1.0",
+  "author": "MegaWeed",
   "description": "Apex 启动项助手 / Apex Launch Options Helper",
-  "copyright": "APEX app",
+  "copyright": "Copyright (c) 2026 MegaWeed",
   "defaultMode": "window",
   "port": 0,
   "documentRoot": "/resources/",
