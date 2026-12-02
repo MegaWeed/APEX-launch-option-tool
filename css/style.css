@@ -173,6 +173,7 @@ p.warn { margin: 8px 0 0 28px; }
   cursor: pointer; font-family: "Cascadia Mono", Consolas, monospace; font-size: 13px;
 }
 .chip:hover { border-color: var(--accent); }
+.value .fov-in { width: 72px; min-width: 0; flex: none; }
 .special { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
 
 .ref-banner {

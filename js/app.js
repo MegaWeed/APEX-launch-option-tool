@@ -218,6 +218,39 @@
       });
       wrap.appendChild(chips);
     }
+    if (v.presets && v.presets.length) {
+      var pc = el("div", { class: "chips" }, [el("span", { class: "muted small", text: t("presets") + colon() })]);
+      v.presets.forEach(function (p) {
+        pc.appendChild(el("button", {
+          type: "button", class: "chip", text: (p["label_" + state.lang] || p.label_zh) + " · " + p.value,
+          onclick: function () { input.value = String(p.value); onInput({ target: input }); input.focus(); }
+        }));
+      });
+      wrap.appendChild(pc);
+    }
+    if (v.fov_formula) {
+      var ff = v.fov_formula;
+      var readout = el("span", { class: "muted small fov-readout" });
+      var updateReadout = function () {
+        var m = parseFloat(input.value);
+        readout.textContent = isFinite(m) ? t("fovNow", { v: ((ff.c * m - ff.b) / ff.a).toFixed(1) }) : "";
+      };
+      var fovIn = el("input", { type: "text", inputmode: "decimal", class: "fov-in", placeholder: "120",
+        autocomplete: "off", "aria-label": t("fovCalc") });
+      var apply = function () {
+        var f = parseFloat(fovIn.value);
+        if (!isFinite(f)) return;
+        input.value = String(Math.round((ff.a * f + ff.b) / ff.c * 100000) / 100000);
+        onInput({ target: input }); updateReadout();
+      };
+      fovIn.addEventListener("keydown", function (e) { if (e.key === "Enter") apply(); });
+      input.addEventListener("input", updateReadout);
+      wrap.addEventListener("click", function (e) { if (e.target.classList && e.target.classList.contains("chip")) updateReadout(); });
+      wrap.appendChild(el("div", { class: "chips fov-calc" }, [
+        el("span", { class: "muted small", text: t("fovCalc") + colon() }), fovIn, el("span", { class: "muted small", text: "FOV" }),
+        el("button", { type: "button", class: "chip", text: t("fovApply"), onclick: apply }), readout]));
+      updateReadout();
+    }
     var special = v["special_" + state.lang] || v.special;
     if (special) {
       var sp = el("ul", { class: "special small" });

@@ -7386,31 +7386,83 @@
       "flag": "+cl_fovScale",
       "prefix": "+",
       "aliases": [],
-      "name_zh": "视野缩放",
-      "description_zh": "视野缩放（游戏内 FOV 滑条对应的变量）。",
-      "category": "cvar_hud",
+      "name_zh": "视野缩放（FOV）",
+      "description_zh": "设置视野。游戏内 FOV 滑条（70–110）背后就是这个变量，用启动项还能设到 110 以上，比如常见的 120。",
+      "category": "display",
       "value": {
-        "kind": "number"
+        "kind": "number",
+        "min": 1.0,
+        "max": 1.75,
+        "examples": [],
+        "presets": [
+          {
+            "value": 1.275,
+            "label_zh": "90 FOV",
+            "label_en": "90 FOV"
+          },
+          {
+            "value": 1.4125,
+            "label_zh": "100 FOV",
+            "label_en": "100 FOV"
+          },
+          {
+            "value": 1.4675,
+            "label_zh": "104 FOV",
+            "label_en": "104 FOV"
+          },
+          {
+            "value": 1.495,
+            "label_zh": "106 FOV",
+            "label_en": "106 FOV"
+          },
+          {
+            "value": 1.55,
+            "label_zh": "110 FOV",
+            "label_en": "110 FOV"
+          },
+          {
+            "value": 1.61875,
+            "label_zh": "115 FOV",
+            "label_en": "115 FOV"
+          },
+          {
+            "value": 1.6875,
+            "label_zh": "120 FOV",
+            "label_en": "120 FOV"
+          },
+          {
+            "value": 1.7,
+            "label_zh": "常说的 120（约 121）",
+            "label_en": "the common \"120\" (≈121)"
+          }
+        ],
+        "fov_formula": {
+          "a": 11,
+          "b": 30,
+          "c": 800
+        }
       },
       "syntax": "{flag} {value}",
-      "status": "untested",
+      "status": "community_working",
       "confidence": "medium",
-      "ui_tier": "expert",
+      "ui_tier": "advanced",
       "risk": {
         "level": "low"
       },
       "exclusive_group": null,
-      "notes_zh": "2026-09 程序分析确认程序里存在，可以用 +名称 值 的形式写进启动项。作者提醒：能注入 ≠ 正式版允许修改 ≠ 值会被保留。 正式版程序里存在。请用游戏内 FOV 滑条，启动项写入可能被设置覆盖。",
+      "notes_zh": "换算公式（社区实测，非官方）：cl_fovScale = (11 × FOV + 30) ÷ 800，也就是 70 FOV = 1.0，每加 1 FOV 加 0.01375，游戏里 110 = 1.55。社区常说 1.7 = 120，按公式 1.7 约等于 121，120 精确是 1.6875。110 以上超出了游戏内滑条，部分玩家反映改了游戏内 FOV 设置后会被重置，EA 论坛的志愿者也不建议超出滑条范围；有人认为超过 1.55 不再生效，社区说法不一。游戏内显示的 FOV 是 4:3 的水平视野，和 16:9 的实际视野不同。",
       "sources": [
         "note_binary_2026",
-        "r5r_s30_binary_scan",
+        "mousesens_fov",
+        "mousesens_fov2",
+        "ea_forum_fov",
         "steam_binary_scan"
       ],
+      "name_en": "FOV scale (field of view)",
+      "description_en": "Sets the field of view. It's the variable behind the in-game FOV slider (70–110); as a launch option it can go past 110, e.g. the popular 120.",
+      "notes_en": "Conversion (community-measured, not official): cl_fovScale = (11 × FOV + 30) ÷ 800, i.e. 70 FOV = 1.0, +0.01375 per FOV, in-game 110 = 1.55. The community says 1.7 = 120; by the formula 1.7 is about 121 and exactly 120 is 1.6875. Above 110 is beyond the in-game slider: some players report it resets when the in-game FOV setting is changed, an EA forum volunteer advises against it, and some say nothing above 1.55 takes effect; reports differ. The in-game FOV number is 4:3 horizontal FOV, not your actual 16:9 FOV.",
       "found_in_s30_binary": true,
-      "found_in_steam_binary": true,
-      "name_en": "FOV scale",
-      "description_en": "Field-of-view scale (the variable behind the in-game FOV slider).",
-      "notes_en": "Confirmed in the game binary; can be written as +name value in launch options. Caveat from the binary analysis: injectable ≠ changeable in retail ≠ value kept. Use the in-game FOV slider; a launch-option value may be overwritten by settings."
+      "found_in_steam_binary": true
     },
     {
       "id": "allowdebug",
@@ -9943,6 +9995,30 @@
       "title": "Steam 正式版 r5apex_dx12.exe 字符串扫描（构建 R5pc_r5-310_J40_CL11775409，v3.0.2.40，2026-11-18）",
       "url": null,
       "date": "2026-11-30"
+    },
+    {
+      "id": "mousesens_fov",
+      "type": "community",
+      "publisher": "mouse-sensitivity.com 论坛（DPI Wizard 等）",
+      "title": "Apex 110 FOV multiplier 1.55 vs 1.571429 / cl_fovScale does not match the FOV",
+      "url": "https://mouse-sensitivity.com/forums/topic/6892-apex-110-fov-multiplier-155-vs-1571429",
+      "date": "2019–2020"
+    },
+    {
+      "id": "mousesens_fov2",
+      "type": "community",
+      "publisher": "mouse-sensitivity.com 论坛",
+      "title": "Possible bug: Apex Legends cl_fovScale does not match the FOV the calculator says it will give",
+      "url": "https://mouse-sensitivity.com/forums/topic/7334-possible-bug-apex-legends-cl_fovscale-does-not-match-the-fov-the-calculator-says-it-will-give",
+      "date": "2020-12"
+    },
+    {
+      "id": "ea_forum_fov",
+      "type": "community",
+      "publisher": "EA 论坛（志愿者回复）",
+      "title": "FOV steam",
+      "url": "https://forums.ea.com/discussions/apex-legends-general-discussion-en/fov-steam/13329987",
+      "date": "未标注"
     }
   ],
   "status_legend_en": {

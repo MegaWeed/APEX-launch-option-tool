@@ -722,8 +722,35 @@ cvar("mat_letterbox_aspect_goal", "cvar_hud", "黑边目标宽高比（拉伸屏
      extra="GhostCFG 提到过；正式版程序里存在。")
 cvar("r_lod_switch_scale", "cvar_perf", "模型细节等级切换距离倍率。",
      extra="Steam 指南警告设成 0 画面会“变成我的世界”。正式版程序里存在。")
-cvar("cl_fovScale", "cvar_hud", "视野缩放（游戏内 FOV 滑条对应的变量）。",
-     extra="正式版程序里存在。请用游戏内 FOV 滑条，启动项写入可能被设置覆盖。")
+SOURCES.append({"id": "mousesens_fov", "type": "community", "publisher": "mouse-sensitivity.com 论坛（DPI Wizard 等）",
+    "title": "Apex 110 FOV multiplier 1.55 vs 1.571429 / cl_fovScale does not match the FOV",
+    "url": "https://mouse-sensitivity.com/forums/topic/6892-apex-110-fov-multiplier-155-vs-1571429", "date": "2019–2020"})
+SOURCES.append({"id": "mousesens_fov2", "type": "community", "publisher": "mouse-sensitivity.com 论坛",
+    "title": "Possible bug: Apex Legends cl_fovScale does not match the FOV the calculator says it will give",
+    "url": "https://mouse-sensitivity.com/forums/topic/7334-possible-bug-apex-legends-cl_fovscale-does-not-match-the-fov-the-calculator-says-it-will-give", "date": "2020-12"})
+SOURCES.append({"id": "ea_forum_fov", "type": "community", "publisher": "EA 论坛（志愿者回复）",
+    "title": "FOV steam", "url": "https://forums.ea.com/discussions/apex-legends-general-discussion-en/fov-steam/13329987", "date": "未标注"})
+
+def fov_scale(f):
+    return round((11 * f + 30) / 800, 5)
+
+FOV_PRESETS = [(f, fov_scale(f)) for f in (90, 100, 104, 106, 110, 115, 120)]
+add("+cl_fovScale", "视野缩放（FOV）", "设置视野。游戏内 FOV 滑条（70–110）背后就是这个变量，用启动项还能设到 110 以上，比如常见的 120。",
+    "display", "community_working", "advanced", ["note_binary_2026", "mousesens_fov", "mousesens_fov2", "ea_forum_fov"],
+    value={"kind": "number", "min": 1.0, "max": 1.75, "examples": [],
+           "presets": [{"value": v, "label_zh": "%d FOV" % f, "label_en": "%d FOV" % f} for f, v in FOV_PRESETS]
+                      + [{"value": 1.7, "label_zh": "常说的 120（约 121）", "label_en": "the common \"120\" (≈121)"}],
+           "fov_formula": {"a": 11, "b": 30, "c": 800}},
+    confidence="medium",
+    note="换算公式（社区实测，非官方）：cl_fovScale = (11 × FOV + 30) ÷ 800，也就是 70 FOV = 1.0，每加 1 FOV 加 0.01375，游戏里 110 = 1.55。"
+         "社区常说 1.7 = 120，按公式 1.7 约等于 121，120 精确是 1.6875。110 以上超出了游戏内滑条，部分玩家反映改了游戏内 FOV 设置后会被重置，"
+         "EA 论坛的志愿者也不建议超出滑条范围；有人认为超过 1.55 不再生效，社区说法不一。游戏内显示的 FOV 是 4:3 的水平视野，和 16:9 的实际视野不同。",
+    name_en="FOV scale (field of view)",
+    desc_en="Sets the field of view. It's the variable behind the in-game FOV slider (70–110); as a launch option it can go past 110, e.g. the popular 120.",
+    note_en="Conversion (community-measured, not official): cl_fovScale = (11 × FOV + 30) ÷ 800, i.e. 70 FOV = 1.0, +0.01375 per FOV, in-game 110 = 1.55. "
+            "The community says 1.7 = 120; by the formula 1.7 is about 121 and exactly 120 is 1.6875. Above 110 is beyond the in-game slider: some players report it resets "
+            "when the in-game FOV setting is changed, an EA forum volunteer advises against it, and some say nothing above 1.55 takes effect; reports differ. "
+            "The in-game FOV number is 4:3 horizontal FOV, not your actual 16:9 FOV.")
 upd("+cl_showpos", status="community_working", confidence="medium")
 for o in opts:
     if o["category"].startswith("cvar") and SCAN_SRC not in o["sources"] and o["flag"][1:] in BIN:

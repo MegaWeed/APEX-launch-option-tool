@@ -238,7 +238,6 @@ CV = {
 "+mat_screen_blur_enabled": ("界面背景模糊", "UI background blur", "UI background blur (off = more transparent HUD backgrounds).", "Mentioned by a Steam guide; exists in the binary."),
 "+mat_letterbox_aspect_goal": ("黑边目标宽高比", "Letterbox aspect goal", "Target aspect ratio for letterboxing (tweaked by stretched-res players).", "Mentioned by GhostCFG; exists in the binary."),
 "+r_lod_switch_scale": ("模型细节切换距离倍率", "LOD switch scale", "Multiplier for model level-of-detail switch distance.", "A Steam guide warns that 0 'turns the game into Minecraft'. Exists in the binary."),
-"+cl_fovScale": ("视野缩放", "FOV scale", "Field-of-view scale (the variable behind the in-game FOV slider).", "Use the in-game FOV slider; a launch-option value may be overwritten by settings."),
 "+cl_interpolate": ("插值开关", "Interpolation", "Interpolation on/off.", None),
 "+cl_interp_all": ("全部插值", "Interpolate all", "Interpolate everything.", None),
 "+cl_interpolation_before_prediction": ("预测前插值", "Interpolation before prediction", "Interpolation before prediction.", None),
@@ -288,6 +287,7 @@ for o in d["options"]:
     name_en = desc_en = note_en = risk_en = None
     if o.get("name_en"):
         name_en, desc_en, note_en = o["name_en"], o["description_en"], o["notes_en"]
+        risk_en = o["risk"].get("note_en")
     elif f in EN:
         name_en, desc_en, note_en, risk_en = EN[f]
     elif f in CV:
