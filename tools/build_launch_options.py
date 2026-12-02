@@ -751,6 +751,110 @@ add("+cl_fovScale", "视野缩放（FOV）", "设置视野。游戏内 FOV 滑�
             "The community says 1.7 = 120; by the formula 1.7 is about 121 and exactly 120 is 1.6875. Above 110 is beyond the in-game slider: some players report it resets "
             "when the in-game FOV setting is changed, an EA forum volunteer advises against it, and some say nothing above 1.55 takes effect; reports differ. "
             "The in-game FOV number is 4:3 horizontal FOV, not your actual 16:9 FOV.")
+SOURCES.append({"id": "gamersdecide", "type": "community", "publisher": "GamersDecide",
+    "title": "[Top 25] Apex Legends Best Launch Options That Give You An Advantage",
+    "url": "https://gamersdecide.com/articles/apex-legends-best-launch-options", "date": "2023-05-28"})
+SOURCES.append({"id": "ea_forum_reticle_bug", "type": "community", "publisher": "EA 论坛（玩家 bug 报告）",
+    "title": "Reticle changes to black every launch",
+    "url": "https://forums.ea.com/idea/apex-legends-bug-reports-en/reticle-changes-to-black-every-launch/11875084", "date": "约 2025"})
+add("+reticle_color", "准星颜色", "设置准星颜色，写法是 +reticle_color \"R G B\"（红 绿 蓝三个数，用空格隔开）。",
+    "display", "untested", "advanced", ["gamersdecide", "ea_forum_reticle_bug"],
+    value={"kind": "string", "quote": True, "pattern": "^-?\\d+ -?\\d+ -?\\d+$", "examples": [],
+           "presets": [
+               {"value": "-255 255 1255", "label_zh": "霓虹蓝", "label_en": "Neon blue"},
+               {"value": "-255 1255 107", "label_zh": "荧光绿", "label_en": "Lime green"},
+               {"value": "255 0 0", "label_zh": "红色", "label_en": "Red"},
+               {"value": "255 255 0", "label_zh": "黄色", "label_en": "Yellow"},
+               {"value": "255 255 255", "label_zh": "白色", "label_en": "White"}]},
+    confidence="low",
+    note="游戏程序里确认有 reticle_color 这个变量。超出 0–255 的写法（如 -255、1255）是社区用来让颜色更“亮”的技巧，出自 GamersDecide（2023-05），没有找到实测对比。"
+         "EA 论坛有玩家报告过准星颜色每次启动被重置的 bug，启动项写入的值也可能被游戏设置覆盖。注意：网上流传的 +reticle 2147483648 在程序里没有这个变量，不起作用。",
+    name_en="Reticle color",
+    desc_en="Sets the reticle (crosshair) color as +reticle_color \"R G B\" (red, green and blue separated by spaces).",
+    note_en="reticle_color is confirmed in the game binary. Values outside 0–255 (like -255 or 1255) are a community trick to make the color 'brighter', from GamersDecide (2023-05); no tested comparison found. "
+            "EA forum players have reported a bug where the reticle color resets on every launch, and the game settings may override the launch-option value. Note: the +reticle 2147483648 seen online isn't a variable in the binary and does nothing.")
+
+# ── 2026-12-02：游戏设置文件（settings.cfg / videoconfig.txt）里常见、Steam 正式版程序里确认存在的变量 ──
+SET_ZH = "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。"
+SET_EN = ("Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. "
+          "A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested.")
+OFFON = lambda: {"kind": "enum", "choices": [{"value": 0, "label_zh": "关", "label_en": "Off"}, {"value": 1, "label_zh": "开", "label_en": "On"}]}
+def num(lo=None, hi=None, ex=()):
+    v = {"kind": "number", "examples": list(ex)}
+    if lo is not None: v["min"], v["max"] = lo, hi
+    return v
+def sv(name, cat, zh, desc_zh, en, desc_en, value, tier="advanced", nz="", ne=""):
+    add("+" + name, zh, desc_zh, cat, "untested", tier, ["steam_binary_scan"], value=value, confidence="low",
+        note=SET_ZH + (" " + nz if nz else ""), name_en=en, desc_en=desc_en, note_en=SET_EN + (" " + ne if ne else ""))
+
+# 声音
+sv("sound_volume", "cvar_audio", "总音量", "游戏总音量，0 到 1。", "Master volume", "Master game volume, 0 to 1.", num(0, 1, [0.5, 1]))
+sv("sound_volume_music_game", "cvar_audio", "游戏内音乐音量", "对局中的音乐音量，0 到 1。", "In-game music volume", "Music volume during matches, 0 to 1.", num(0, 1, [0, 0.5]))
+sv("sound_volume_dialogue", "cvar_audio", "语音台词音量", "角色台词音量，0 到 1。", "Dialogue volume", "Character dialogue volume, 0 to 1.", num(0, 1, [0.5, 1]))
+sv("sound_volume_sfx", "cvar_audio", "音效音量", "音效音量，0 到 1。", "Sound effects volume", "Sound effects volume, 0 to 1.", num(0, 1, [0.5, 1]))
+sv("sound_without_focus", "cvar_audio", "切出游戏时继续播放声音", "窗口失去焦点（切到别的程序）时是否继续播放声音。", "Play sound in background", "Whether sound keeps playing when the game window loses focus.", OFFON())
+# 鼠标 / 手柄
+sv("mouse_sensitivity", "cvar_input", "鼠标灵敏度", "鼠标灵敏度（对应游戏内的鼠标灵敏度滑条）。", "Mouse sensitivity", "Mouse sensitivity (the in-game mouse sensitivity slider).", num(0.1, 20, [1, 1.5, 2, 3]))
+sv("m_acceleration", "cvar_input", "鼠标加速", "鼠标加速开关，大多数玩家建议关闭。", "Mouse acceleration", "Mouse acceleration on/off; most players keep it off.", OFFON())
+sv("mouse_use_per_scope_sensitivity_scalars", "cvar_input", "按倍镜单独设置灵敏度", "开启后每种倍镜可以用下面的倍率单独调灵敏度。", "Per-scope ADS sensitivity", "When on, each optic uses its own sensitivity multiplier (below).", OFFON())
+for i, (zh, en) in enumerate([("1 倍", "1x"), ("2 倍", "2x"), ("3 倍", "3x"), ("4 倍", "4x"), ("6 倍", "6x"), ("8 倍", "8x"), ("10 倍", "10x"), ("其他", "other")]):
+    sv("mouse_zoomed_sensitivity_scalar_%d" % i, "cvar_input", "开镜灵敏度倍率 %d" % i, "第 %d 档开镜灵敏度倍率（按 0 到 7 的顺序对应游戏内的倍镜列表，社区一般认为 0 是 1 倍镜）。" % i,
+       "ADS sensitivity multiplier %d" % i, "ADS sensitivity multiplier slot %d (slots 0–7 follow the in-game optic list; the community usually treats 0 as 1x)." % i,
+       num(0.1, 5, [1]), tier="expert", nz="需要先开启“按倍镜单独设置灵敏度”。槽位和倍镜的对应关系没有官方说明。", ne="Requires per-scope ADS sensitivity to be on. The slot-to-optic mapping isn't documented.")
+sv("gamepad_aim_speed", "cvar_input", "手柄瞄准速度", "手柄视角转动速度档位（对应游戏内的瞄准灵敏度）。", "Controller look sensitivity", "Controller look-sensitivity level (the in-game look sensitivity).", num(0, 7, [3, 4]))
+# 界面
+sv("colorblind_mode", "cvar_hud", "色盲模式", "色盲辅助模式。", "Colorblind mode", "Colorblind assist mode.",
+   {"kind": "enum", "choices": [{"value": 0, "label_zh": "关", "label_en": "Off"}, {"value": 1, "label_zh": "红色盲", "label_en": "Protanopia"},
+                                {"value": 2, "label_zh": "绿色盲", "label_en": "Deuteranopia"}, {"value": 3, "label_zh": "蓝色盲", "label_en": "Tritanopia"}]},
+   nz="数值和模式的对应按游戏内选项顺序推断。", ne="Value-to-mode mapping inferred from the in-game option order.")
+sv("hud_setting_damageIndicatorStyle", "cvar_hud", "伤害数字样式", "命中时伤害数字的显示样式（对应游戏内“伤害数字”选项）。", "Damage number style", "How hit damage numbers are shown (the in-game Damage Numbers option).", num(0, 3, [0, 1, 2]),
+   nz="各数值对应哪种样式没有资料。", ne="Which value maps to which style is undocumented.")
+sv("hud_setting_showTips", "cvar_hud", "显示按键提示", "是否显示界面上的按键 / 操作提示。", "Show button hints", "Whether on-screen button / action hints are shown.", OFFON())
+sv("hud_setting_pingAlpha", "cvar_hud", "标记透明度", "队友标记（ping）的不透明度，0 到 1。", "Ping opacity", "Opacity of team pings, 0 to 1.", num(0, 1, [0.5, 1]))
+sv("hud_setting_showMeter", "cvar_hud", "显示测距", "是否显示瞄准点距离（米）。", "Show range meter", "Whether the distance (meters) to your aim point is shown.", OFFON())
+sv("hud_setting_showLevelUp", "cvar_hud", "显示升级提示", "是否显示升级提示。", "Show level-up notices", "Whether level-up notices are shown.", OFFON())
+sv("hud_setting_compactOverHeadNames", "cvar_hud", "紧凑的头顶名字", "队友头顶名字用紧凑样式。", "Compact overhead names", "Use the compact style for teammates' overhead names.", OFFON())
+sv("hud_setting_streamerMode", "cvar_hud", "主播模式", "隐藏玩家名等信息的主播模式（具体档位按名称推断）。", "Streamer mode", "Streamer mode that hides player names and similar (levels inferred from the name).", num(0, 2, [0, 1]))
+sv("hud_setting_accessibleChat", "cvar_hud", "无障碍聊天", "语音转文字 / 文字转语音相关的无障碍聊天选项。", "Accessible chat", "Accessibility chat option (speech-to-text / text-to-speech).", num(0, 3, [0]))
+sv("hud_setting_adsDof", "cvar_hud", "开镜景深模糊", "开镜时背景是否模糊。", "ADS depth of field", "Whether the background blurs while aiming down sights.", OFFON())
+sv("player_setting_damage_closes_deathbox_menu", "cvar_hud", "受伤时关闭死亡箱菜单", "搜死亡箱时被打是否自动关掉菜单。", "Close deathbox menu on damage", "Whether taking damage closes the deathbox menu.", OFFON())
+# 性能 / 画质（对应游戏内图形设置，一般放在 videoconfig.txt 里）
+for name, zh, en, dzh, den, val in [
+    ("fps_max_vsync", "开垂直同步时的帧数上限", "FPS cap with V-Sync", "开启垂直同步时的帧数上限。", "Frame-rate cap used when V-Sync is on.", num()),
+    ("fps_absolute_max", "帧数绝对上限", "Absolute FPS max", "引擎允许的最高帧数（名称推断）。", "Highest frame rate the engine allows (inferred from the name).", num()),
+    ("dvs_enable", "动态分辨率", "Dynamic resolution", "自适应分辨率（对应游戏内“自适应分辨率 FPS 目标”）。", "Adaptive resolution (the in-game Adaptive Resolution FPS Target).", OFFON()),
+    ("dvs_gpuframetime_min", "动态分辨率帧时间下限", "Dynamic res frame-time min", "动态分辨率的 GPU 帧时间下限（微秒）。", "Dynamic resolution GPU frame-time minimum (microseconds).", num()),
+    ("dvs_gpuframetime_max", "动态分辨率帧时间上限", "Dynamic res frame-time max", "动态分辨率的 GPU 帧时间上限（微秒）。", "Dynamic resolution GPU frame-time maximum (microseconds).", num()),
+    ("stream_memory", "纹理流式预算", "Texture streaming budget", "纹理流式加载的显存预算（KB，对应游戏内“纹理流式预算”）。", "VRAM budget for texture streaming (KB; the in-game Texture Streaming Budget).", num(0, None, [0])),
+    ("csm_enabled", "太阳阴影", "Sun shadows", "是否开启太阳（级联）阴影。", "Sun (cascaded) shadows on/off.", OFFON()),
+    ("csm_coverage", "太阳阴影范围", "Sun shadow coverage", "太阳阴影覆盖范围（对应游戏内“太阳阴影范围”）。", "Sun shadow coverage (the in-game Sun Shadow Coverage).", num(0, 2, [1])),
+    ("csm_cascade_res", "太阳阴影精度", "Sun shadow detail", "太阳阴影分辨率。", "Sun shadow resolution.", num(0, None, [512, 1024])),
+    ("shadow_enable", "动态阴影", "Dynamic shadows", "是否开启动态阴影。", "Dynamic shadows on/off.", OFFON()),
+    ("shadow_depth_dimen_min", "点光源阴影精度下限", "Spot shadow detail min", "动态点光源阴影的最小分辨率。", "Minimum resolution for dynamic spot shadows.", num()),
+    ("shadow_depth_upres_factor_max", "点光源阴影精度倍率", "Spot shadow upres factor", "动态点光源阴影的最大放大倍率。", "Maximum upres factor for dynamic spot shadows.", num()),
+    ("shadow_maxdynamic", "动态阴影数量", "Max dynamic shadows", "同时显示的动态阴影数量上限。", "Maximum number of dynamic shadows.", num()),
+    ("ssao_enabled", "环境光遮蔽", "Ambient occlusion", "环境光遮蔽（SSAO）开关。", "Ambient occlusion (SSAO) on/off.", OFFON()),
+    ("particle_cpu_level", "特效细节", "Effects detail", "粒子特效细节等级（对应游戏内“特效细节”）。", "Particle effects detail level (the in-game Effects Detail).", num(0, 2, [0, 1, 2])),
+    ("noise_filter_scale", "噪点过滤", "Noise filter", "画面噪点过滤强度。", "Image noise filter strength.", num()),
+    ("mat_global_lighting", "全局光照", "Global lighting", "全局光照开关（名称推断）。", "Global lighting on/off (inferred from the name).", OFFON()),
+    ("mat_mip_linear", "纹理过滤（Mip 线性）", "Mip linear filtering", "Mip 贴图线性过滤开关。", "Linear mipmap filtering on/off.", OFFON()),
+]:
+    sv(name, "cvar_perf", zh, dzh, en, den, val, tier="expert",
+       nz="对应游戏内图形设置，建议直接在游戏里改。", ne="Matches an in-game graphics setting; changing it in game is recommended.")
+
+# 会改变可见度 / 听声辨位的变量：程序里有，但属于作弊性质，正式服一般锁定。只用于导入时提醒。
+for name, zh, en in [("mat_fullbright", "全亮模式", "Fullbright"), ("fog_enable", "雾效开关", "Fog toggle"),
+                     ("r_drawparticles", "绘制粒子", "Draw particles"), ("r_dynamic", "动态光照", "Dynamic lighting"),
+                     ("mat_picmip", "纹理降级", "Texture mip bias"), ("miles_occlusion", "声音遮挡", "Sound occlusion"),
+                     ("miles_occlusion_force", "强制声音遮挡", "Force sound occlusion")]:
+    add("+" + name, zh, "改变画面可见度或声音遮挡的变量。", "cvar_perf", "untested", "hidden", ["steam_binary_scan"],
+        value={"kind": "number"}, risk="high", confidence="low",
+        risk_note="会影响可见度或听声辨位，属于作弊性质的改动。正式服通常锁定这类变量，强行修改可能被反作弊标记。不要使用。",
+        note="Steam 正式版程序里存在。App 不提供勾选，只在导入时提醒删除。",
+        name_en=en, desc_en="Changes visibility or sound occlusion.",
+        note_en="Exists in the Steam binary. Not selectable; the importer only warns you to remove it.")
+    find("+" + name)["risk"]["note_en"] = ("Affects visibility or sound positioning, which counts as cheating. Retail servers usually lock these; "
+                                           "forcing them may get flagged by anti-cheat. Don't use.")
 upd("+cl_showpos", status="community_working", confidence="medium")
 for o in opts:
     if o["category"].startswith("cvar") and SCAN_SRC not in o["sources"] and o["flag"][1:] in BIN:

@@ -7465,6 +7465,2006 @@
       "found_in_steam_binary": true
     },
     {
+      "id": "reticle_color",
+      "flag": "+reticle_color",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "准星颜色",
+      "description_zh": "设置准星颜色，写法是 +reticle_color \"R G B\"（红 绿 蓝三个数，用空格隔开）。",
+      "category": "display",
+      "value": {
+        "kind": "string",
+        "quote": true,
+        "pattern": "^-?\\d+ -?\\d+ -?\\d+$",
+        "examples": [],
+        "presets": [
+          {
+            "value": "-255 255 1255",
+            "label_zh": "霓虹蓝",
+            "label_en": "Neon blue"
+          },
+          {
+            "value": "-255 1255 107",
+            "label_zh": "荧光绿",
+            "label_en": "Lime green"
+          },
+          {
+            "value": "255 0 0",
+            "label_zh": "红色",
+            "label_en": "Red"
+          },
+          {
+            "value": "255 255 0",
+            "label_zh": "黄色",
+            "label_en": "Yellow"
+          },
+          {
+            "value": "255 255 255",
+            "label_zh": "白色",
+            "label_en": "White"
+          }
+        ]
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "advanced",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏程序里确认有 reticle_color 这个变量。超出 0–255 的写法（如 -255、1255）是社区用来让颜色更“亮”的技巧，出自 GamersDecide（2023-05），没有找到实测对比。EA 论坛有玩家报告过准星颜色每次启动被重置的 bug，启动项写入的值也可能被游戏设置覆盖。注意：网上流传的 +reticle 2147483648 在程序里没有这个变量，不起作用。",
+      "sources": [
+        "gamersdecide",
+        "ea_forum_reticle_bug",
+        "steam_binary_scan"
+      ],
+      "name_en": "Reticle color",
+      "description_en": "Sets the reticle (crosshair) color as +reticle_color \"R G B\" (red, green and blue separated by spaces).",
+      "notes_en": "reticle_color is confirmed in the game binary. Values outside 0–255 (like -255 or 1255) are a community trick to make the color 'brighter', from GamersDecide (2023-05); no tested comparison found. EA forum players have reported a bug where the reticle color resets on every launch, and the game settings may override the launch-option value. Note: the +reticle 2147483648 seen online isn't a variable in the binary and does nothing.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "sound_volume",
+      "flag": "+sound_volume",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "总音量",
+      "description_zh": "游戏总音量，0 到 1。",
+      "category": "cvar_audio",
+      "value": {
+        "kind": "number",
+        "examples": [
+          0.5,
+          1
+        ],
+        "min": 0,
+        "max": 1
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "advanced",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Master volume",
+      "description_en": "Master game volume, 0 to 1.",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "sound_volume_music_game",
+      "flag": "+sound_volume_music_game",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "游戏内音乐音量",
+      "description_zh": "对局中的音乐音量，0 到 1。",
+      "category": "cvar_audio",
+      "value": {
+        "kind": "number",
+        "examples": [
+          0,
+          0.5
+        ],
+        "min": 0,
+        "max": 1
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "advanced",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "In-game music volume",
+      "description_en": "Music volume during matches, 0 to 1.",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "sound_volume_dialogue",
+      "flag": "+sound_volume_dialogue",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "语音台词音量",
+      "description_zh": "角色台词音量，0 到 1。",
+      "category": "cvar_audio",
+      "value": {
+        "kind": "number",
+        "examples": [
+          0.5,
+          1
+        ],
+        "min": 0,
+        "max": 1
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "advanced",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Dialogue volume",
+      "description_en": "Character dialogue volume, 0 to 1.",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "sound_volume_sfx",
+      "flag": "+sound_volume_sfx",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "音效音量",
+      "description_zh": "音效音量，0 到 1。",
+      "category": "cvar_audio",
+      "value": {
+        "kind": "number",
+        "examples": [
+          0.5,
+          1
+        ],
+        "min": 0,
+        "max": 1
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "advanced",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Sound effects volume",
+      "description_en": "Sound effects volume, 0 to 1.",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "sound_without_focus",
+      "flag": "+sound_without_focus",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "切出游戏时继续播放声音",
+      "description_zh": "窗口失去焦点（切到别的程序）时是否继续播放声音。",
+      "category": "cvar_audio",
+      "value": {
+        "kind": "enum",
+        "choices": [
+          {
+            "value": 0,
+            "label_zh": "关",
+            "label_en": "Off"
+          },
+          {
+            "value": 1,
+            "label_zh": "开",
+            "label_en": "On"
+          }
+        ]
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "advanced",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Play sound in background",
+      "description_en": "Whether sound keeps playing when the game window loses focus.",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "mouse_sensitivity",
+      "flag": "+mouse_sensitivity",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "鼠标灵敏度",
+      "description_zh": "鼠标灵敏度（对应游戏内的鼠标灵敏度滑条）。",
+      "category": "cvar_input",
+      "value": {
+        "kind": "number",
+        "examples": [
+          1,
+          1.5,
+          2,
+          3
+        ],
+        "min": 0.1,
+        "max": 20
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "advanced",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Mouse sensitivity",
+      "description_en": "Mouse sensitivity (the in-game mouse sensitivity slider).",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "m_acceleration",
+      "flag": "+m_acceleration",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "鼠标加速",
+      "description_zh": "鼠标加速开关，大多数玩家建议关闭。",
+      "category": "cvar_input",
+      "value": {
+        "kind": "enum",
+        "choices": [
+          {
+            "value": 0,
+            "label_zh": "关",
+            "label_en": "Off"
+          },
+          {
+            "value": 1,
+            "label_zh": "开",
+            "label_en": "On"
+          }
+        ]
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "advanced",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Mouse acceleration",
+      "description_en": "Mouse acceleration on/off; most players keep it off.",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "mouse_use_per_scope_sensitivity_scalars",
+      "flag": "+mouse_use_per_scope_sensitivity_scalars",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "按倍镜单独设置灵敏度",
+      "description_zh": "开启后每种倍镜可以用下面的倍率单独调灵敏度。",
+      "category": "cvar_input",
+      "value": {
+        "kind": "enum",
+        "choices": [
+          {
+            "value": 0,
+            "label_zh": "关",
+            "label_en": "Off"
+          },
+          {
+            "value": 1,
+            "label_zh": "开",
+            "label_en": "On"
+          }
+        ]
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "advanced",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Per-scope ADS sensitivity",
+      "description_en": "When on, each optic uses its own sensitivity multiplier (below).",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "mouse_zoomed_sensitivity_scalar_0",
+      "flag": "+mouse_zoomed_sensitivity_scalar_0",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "开镜灵敏度倍率 0",
+      "description_zh": "第 0 档开镜灵敏度倍率（按 0 到 7 的顺序对应游戏内的倍镜列表，社区一般认为 0 是 1 倍镜）。",
+      "category": "cvar_input",
+      "value": {
+        "kind": "number",
+        "examples": [
+          1
+        ],
+        "min": 0.1,
+        "max": 5
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "expert",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。 需要先开启“按倍镜单独设置灵敏度”。槽位和倍镜的对应关系没有官方说明。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "ADS sensitivity multiplier 0",
+      "description_en": "ADS sensitivity multiplier slot 0 (slots 0–7 follow the in-game optic list; the community usually treats 0 as 1x).",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested. Requires per-scope ADS sensitivity to be on. The slot-to-optic mapping isn't documented.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "mouse_zoomed_sensitivity_scalar_1",
+      "flag": "+mouse_zoomed_sensitivity_scalar_1",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "开镜灵敏度倍率 1",
+      "description_zh": "第 1 档开镜灵敏度倍率（按 0 到 7 的顺序对应游戏内的倍镜列表，社区一般认为 0 是 1 倍镜）。",
+      "category": "cvar_input",
+      "value": {
+        "kind": "number",
+        "examples": [
+          1
+        ],
+        "min": 0.1,
+        "max": 5
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "expert",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。 需要先开启“按倍镜单独设置灵敏度”。槽位和倍镜的对应关系没有官方说明。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "ADS sensitivity multiplier 1",
+      "description_en": "ADS sensitivity multiplier slot 1 (slots 0–7 follow the in-game optic list; the community usually treats 0 as 1x).",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested. Requires per-scope ADS sensitivity to be on. The slot-to-optic mapping isn't documented.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "mouse_zoomed_sensitivity_scalar_2",
+      "flag": "+mouse_zoomed_sensitivity_scalar_2",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "开镜灵敏度倍率 2",
+      "description_zh": "第 2 档开镜灵敏度倍率（按 0 到 7 的顺序对应游戏内的倍镜列表，社区一般认为 0 是 1 倍镜）。",
+      "category": "cvar_input",
+      "value": {
+        "kind": "number",
+        "examples": [
+          1
+        ],
+        "min": 0.1,
+        "max": 5
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "expert",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。 需要先开启“按倍镜单独设置灵敏度”。槽位和倍镜的对应关系没有官方说明。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "ADS sensitivity multiplier 2",
+      "description_en": "ADS sensitivity multiplier slot 2 (slots 0–7 follow the in-game optic list; the community usually treats 0 as 1x).",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested. Requires per-scope ADS sensitivity to be on. The slot-to-optic mapping isn't documented.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "mouse_zoomed_sensitivity_scalar_3",
+      "flag": "+mouse_zoomed_sensitivity_scalar_3",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "开镜灵敏度倍率 3",
+      "description_zh": "第 3 档开镜灵敏度倍率（按 0 到 7 的顺序对应游戏内的倍镜列表，社区一般认为 0 是 1 倍镜）。",
+      "category": "cvar_input",
+      "value": {
+        "kind": "number",
+        "examples": [
+          1
+        ],
+        "min": 0.1,
+        "max": 5
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "expert",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。 需要先开启“按倍镜单独设置灵敏度”。槽位和倍镜的对应关系没有官方说明。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "ADS sensitivity multiplier 3",
+      "description_en": "ADS sensitivity multiplier slot 3 (slots 0–7 follow the in-game optic list; the community usually treats 0 as 1x).",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested. Requires per-scope ADS sensitivity to be on. The slot-to-optic mapping isn't documented.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "mouse_zoomed_sensitivity_scalar_4",
+      "flag": "+mouse_zoomed_sensitivity_scalar_4",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "开镜灵敏度倍率 4",
+      "description_zh": "第 4 档开镜灵敏度倍率（按 0 到 7 的顺序对应游戏内的倍镜列表，社区一般认为 0 是 1 倍镜）。",
+      "category": "cvar_input",
+      "value": {
+        "kind": "number",
+        "examples": [
+          1
+        ],
+        "min": 0.1,
+        "max": 5
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "expert",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。 需要先开启“按倍镜单独设置灵敏度”。槽位和倍镜的对应关系没有官方说明。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "ADS sensitivity multiplier 4",
+      "description_en": "ADS sensitivity multiplier slot 4 (slots 0–7 follow the in-game optic list; the community usually treats 0 as 1x).",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested. Requires per-scope ADS sensitivity to be on. The slot-to-optic mapping isn't documented.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "mouse_zoomed_sensitivity_scalar_5",
+      "flag": "+mouse_zoomed_sensitivity_scalar_5",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "开镜灵敏度倍率 5",
+      "description_zh": "第 5 档开镜灵敏度倍率（按 0 到 7 的顺序对应游戏内的倍镜列表，社区一般认为 0 是 1 倍镜）。",
+      "category": "cvar_input",
+      "value": {
+        "kind": "number",
+        "examples": [
+          1
+        ],
+        "min": 0.1,
+        "max": 5
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "expert",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。 需要先开启“按倍镜单独设置灵敏度”。槽位和倍镜的对应关系没有官方说明。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "ADS sensitivity multiplier 5",
+      "description_en": "ADS sensitivity multiplier slot 5 (slots 0–7 follow the in-game optic list; the community usually treats 0 as 1x).",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested. Requires per-scope ADS sensitivity to be on. The slot-to-optic mapping isn't documented.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "mouse_zoomed_sensitivity_scalar_6",
+      "flag": "+mouse_zoomed_sensitivity_scalar_6",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "开镜灵敏度倍率 6",
+      "description_zh": "第 6 档开镜灵敏度倍率（按 0 到 7 的顺序对应游戏内的倍镜列表，社区一般认为 0 是 1 倍镜）。",
+      "category": "cvar_input",
+      "value": {
+        "kind": "number",
+        "examples": [
+          1
+        ],
+        "min": 0.1,
+        "max": 5
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "expert",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。 需要先开启“按倍镜单独设置灵敏度”。槽位和倍镜的对应关系没有官方说明。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "ADS sensitivity multiplier 6",
+      "description_en": "ADS sensitivity multiplier slot 6 (slots 0–7 follow the in-game optic list; the community usually treats 0 as 1x).",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested. Requires per-scope ADS sensitivity to be on. The slot-to-optic mapping isn't documented.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "mouse_zoomed_sensitivity_scalar_7",
+      "flag": "+mouse_zoomed_sensitivity_scalar_7",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "开镜灵敏度倍率 7",
+      "description_zh": "第 7 档开镜灵敏度倍率（按 0 到 7 的顺序对应游戏内的倍镜列表，社区一般认为 0 是 1 倍镜）。",
+      "category": "cvar_input",
+      "value": {
+        "kind": "number",
+        "examples": [
+          1
+        ],
+        "min": 0.1,
+        "max": 5
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "expert",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。 需要先开启“按倍镜单独设置灵敏度”。槽位和倍镜的对应关系没有官方说明。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "ADS sensitivity multiplier 7",
+      "description_en": "ADS sensitivity multiplier slot 7 (slots 0–7 follow the in-game optic list; the community usually treats 0 as 1x).",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested. Requires per-scope ADS sensitivity to be on. The slot-to-optic mapping isn't documented.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "gamepad_aim_speed",
+      "flag": "+gamepad_aim_speed",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "手柄瞄准速度",
+      "description_zh": "手柄视角转动速度档位（对应游戏内的瞄准灵敏度）。",
+      "category": "cvar_input",
+      "value": {
+        "kind": "number",
+        "examples": [
+          3,
+          4
+        ],
+        "min": 0,
+        "max": 7
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "advanced",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Controller look sensitivity",
+      "description_en": "Controller look-sensitivity level (the in-game look sensitivity).",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "colorblind_mode",
+      "flag": "+colorblind_mode",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "色盲模式",
+      "description_zh": "色盲辅助模式。",
+      "category": "cvar_hud",
+      "value": {
+        "kind": "enum",
+        "choices": [
+          {
+            "value": 0,
+            "label_zh": "关",
+            "label_en": "Off"
+          },
+          {
+            "value": 1,
+            "label_zh": "红色盲",
+            "label_en": "Protanopia"
+          },
+          {
+            "value": 2,
+            "label_zh": "绿色盲",
+            "label_en": "Deuteranopia"
+          },
+          {
+            "value": 3,
+            "label_zh": "蓝色盲",
+            "label_en": "Tritanopia"
+          }
+        ]
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "advanced",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。 数值和模式的对应按游戏内选项顺序推断。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Colorblind mode",
+      "description_en": "Colorblind assist mode.",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested. Value-to-mode mapping inferred from the in-game option order.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "hud_setting_damageindicatorstyle",
+      "flag": "+hud_setting_damageIndicatorStyle",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "伤害数字样式",
+      "description_zh": "命中时伤害数字的显示样式（对应游戏内“伤害数字”选项）。",
+      "category": "cvar_hud",
+      "value": {
+        "kind": "number",
+        "examples": [
+          0,
+          1,
+          2
+        ],
+        "min": 0,
+        "max": 3
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "advanced",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。 各数值对应哪种样式没有资料。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Damage number style",
+      "description_en": "How hit damage numbers are shown (the in-game Damage Numbers option).",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested. Which value maps to which style is undocumented.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "hud_setting_showtips",
+      "flag": "+hud_setting_showTips",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "显示按键提示",
+      "description_zh": "是否显示界面上的按键 / 操作提示。",
+      "category": "cvar_hud",
+      "value": {
+        "kind": "enum",
+        "choices": [
+          {
+            "value": 0,
+            "label_zh": "关",
+            "label_en": "Off"
+          },
+          {
+            "value": 1,
+            "label_zh": "开",
+            "label_en": "On"
+          }
+        ]
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "advanced",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Show button hints",
+      "description_en": "Whether on-screen button / action hints are shown.",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "hud_setting_pingalpha",
+      "flag": "+hud_setting_pingAlpha",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "标记透明度",
+      "description_zh": "队友标记（ping）的不透明度，0 到 1。",
+      "category": "cvar_hud",
+      "value": {
+        "kind": "number",
+        "examples": [
+          0.5,
+          1
+        ],
+        "min": 0,
+        "max": 1
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "advanced",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Ping opacity",
+      "description_en": "Opacity of team pings, 0 to 1.",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "hud_setting_showmeter",
+      "flag": "+hud_setting_showMeter",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "显示测距",
+      "description_zh": "是否显示瞄准点距离（米）。",
+      "category": "cvar_hud",
+      "value": {
+        "kind": "enum",
+        "choices": [
+          {
+            "value": 0,
+            "label_zh": "关",
+            "label_en": "Off"
+          },
+          {
+            "value": 1,
+            "label_zh": "开",
+            "label_en": "On"
+          }
+        ]
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "advanced",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Show range meter",
+      "description_en": "Whether the distance (meters) to your aim point is shown.",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "hud_setting_showlevelup",
+      "flag": "+hud_setting_showLevelUp",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "显示升级提示",
+      "description_zh": "是否显示升级提示。",
+      "category": "cvar_hud",
+      "value": {
+        "kind": "enum",
+        "choices": [
+          {
+            "value": 0,
+            "label_zh": "关",
+            "label_en": "Off"
+          },
+          {
+            "value": 1,
+            "label_zh": "开",
+            "label_en": "On"
+          }
+        ]
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "advanced",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Show level-up notices",
+      "description_en": "Whether level-up notices are shown.",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "hud_setting_compactoverheadnames",
+      "flag": "+hud_setting_compactOverHeadNames",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "紧凑的头顶名字",
+      "description_zh": "队友头顶名字用紧凑样式。",
+      "category": "cvar_hud",
+      "value": {
+        "kind": "enum",
+        "choices": [
+          {
+            "value": 0,
+            "label_zh": "关",
+            "label_en": "Off"
+          },
+          {
+            "value": 1,
+            "label_zh": "开",
+            "label_en": "On"
+          }
+        ]
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "advanced",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Compact overhead names",
+      "description_en": "Use the compact style for teammates' overhead names.",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "hud_setting_streamermode",
+      "flag": "+hud_setting_streamerMode",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "主播模式",
+      "description_zh": "隐藏玩家名等信息的主播模式（具体档位按名称推断）。",
+      "category": "cvar_hud",
+      "value": {
+        "kind": "number",
+        "examples": [
+          0,
+          1
+        ],
+        "min": 0,
+        "max": 2
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "advanced",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Streamer mode",
+      "description_en": "Streamer mode that hides player names and similar (levels inferred from the name).",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "hud_setting_accessiblechat",
+      "flag": "+hud_setting_accessibleChat",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "无障碍聊天",
+      "description_zh": "语音转文字 / 文字转语音相关的无障碍聊天选项。",
+      "category": "cvar_hud",
+      "value": {
+        "kind": "number",
+        "examples": [
+          0
+        ],
+        "min": 0,
+        "max": 3
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "advanced",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Accessible chat",
+      "description_en": "Accessibility chat option (speech-to-text / text-to-speech).",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "hud_setting_adsdof",
+      "flag": "+hud_setting_adsDof",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "开镜景深模糊",
+      "description_zh": "开镜时背景是否模糊。",
+      "category": "cvar_hud",
+      "value": {
+        "kind": "enum",
+        "choices": [
+          {
+            "value": 0,
+            "label_zh": "关",
+            "label_en": "Off"
+          },
+          {
+            "value": 1,
+            "label_zh": "开",
+            "label_en": "On"
+          }
+        ]
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "advanced",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "ADS depth of field",
+      "description_en": "Whether the background blurs while aiming down sights.",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "player_setting_damage_closes_deathbox_menu",
+      "flag": "+player_setting_damage_closes_deathbox_menu",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "受伤时关闭死亡箱菜单",
+      "description_zh": "搜死亡箱时被打是否自动关掉菜单。",
+      "category": "cvar_hud",
+      "value": {
+        "kind": "enum",
+        "choices": [
+          {
+            "value": 0,
+            "label_zh": "关",
+            "label_en": "Off"
+          },
+          {
+            "value": 1,
+            "label_zh": "开",
+            "label_en": "On"
+          }
+        ]
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "advanced",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Close deathbox menu on damage",
+      "description_en": "Whether taking damage closes the deathbox menu.",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "fps_max_vsync",
+      "flag": "+fps_max_vsync",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "开垂直同步时的帧数上限",
+      "description_zh": "开启垂直同步时的帧数上限。",
+      "category": "cvar_perf",
+      "value": {
+        "kind": "number",
+        "examples": []
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "expert",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。 对应游戏内图形设置，建议直接在游戏里改。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "FPS cap with V-Sync",
+      "description_en": "Frame-rate cap used when V-Sync is on.",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested. Matches an in-game graphics setting; changing it in game is recommended.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "fps_absolute_max",
+      "flag": "+fps_absolute_max",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "帧数绝对上限",
+      "description_zh": "引擎允许的最高帧数（名称推断）。",
+      "category": "cvar_perf",
+      "value": {
+        "kind": "number",
+        "examples": []
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "expert",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。 对应游戏内图形设置，建议直接在游戏里改。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Absolute FPS max",
+      "description_en": "Highest frame rate the engine allows (inferred from the name).",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested. Matches an in-game graphics setting; changing it in game is recommended.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "dvs_enable",
+      "flag": "+dvs_enable",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "动态分辨率",
+      "description_zh": "自适应分辨率（对应游戏内“自适应分辨率 FPS 目标”）。",
+      "category": "cvar_perf",
+      "value": {
+        "kind": "enum",
+        "choices": [
+          {
+            "value": 0,
+            "label_zh": "关",
+            "label_en": "Off"
+          },
+          {
+            "value": 1,
+            "label_zh": "开",
+            "label_en": "On"
+          }
+        ]
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "expert",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。 对应游戏内图形设置，建议直接在游戏里改。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Dynamic resolution",
+      "description_en": "Adaptive resolution (the in-game Adaptive Resolution FPS Target).",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested. Matches an in-game graphics setting; changing it in game is recommended.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "dvs_gpuframetime_min",
+      "flag": "+dvs_gpuframetime_min",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "动态分辨率帧时间下限",
+      "description_zh": "动态分辨率的 GPU 帧时间下限（微秒）。",
+      "category": "cvar_perf",
+      "value": {
+        "kind": "number",
+        "examples": []
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "expert",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。 对应游戏内图形设置，建议直接在游戏里改。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Dynamic res frame-time min",
+      "description_en": "Dynamic resolution GPU frame-time minimum (microseconds).",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested. Matches an in-game graphics setting; changing it in game is recommended.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "dvs_gpuframetime_max",
+      "flag": "+dvs_gpuframetime_max",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "动态分辨率帧时间上限",
+      "description_zh": "动态分辨率的 GPU 帧时间上限（微秒）。",
+      "category": "cvar_perf",
+      "value": {
+        "kind": "number",
+        "examples": []
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "expert",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。 对应游戏内图形设置，建议直接在游戏里改。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Dynamic res frame-time max",
+      "description_en": "Dynamic resolution GPU frame-time maximum (microseconds).",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested. Matches an in-game graphics setting; changing it in game is recommended.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "stream_memory",
+      "flag": "+stream_memory",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "纹理流式预算",
+      "description_zh": "纹理流式加载的显存预算（KB，对应游戏内“纹理流式预算”）。",
+      "category": "cvar_perf",
+      "value": {
+        "kind": "number",
+        "examples": [
+          0
+        ],
+        "min": 0,
+        "max": null
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "expert",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。 对应游戏内图形设置，建议直接在游戏里改。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Texture streaming budget",
+      "description_en": "VRAM budget for texture streaming (KB; the in-game Texture Streaming Budget).",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested. Matches an in-game graphics setting; changing it in game is recommended.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "csm_enabled",
+      "flag": "+csm_enabled",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "太阳阴影",
+      "description_zh": "是否开启太阳（级联）阴影。",
+      "category": "cvar_perf",
+      "value": {
+        "kind": "enum",
+        "choices": [
+          {
+            "value": 0,
+            "label_zh": "关",
+            "label_en": "Off"
+          },
+          {
+            "value": 1,
+            "label_zh": "开",
+            "label_en": "On"
+          }
+        ]
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "expert",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。 对应游戏内图形设置，建议直接在游戏里改。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Sun shadows",
+      "description_en": "Sun (cascaded) shadows on/off.",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested. Matches an in-game graphics setting; changing it in game is recommended.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "csm_coverage",
+      "flag": "+csm_coverage",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "太阳阴影范围",
+      "description_zh": "太阳阴影覆盖范围（对应游戏内“太阳阴影范围”）。",
+      "category": "cvar_perf",
+      "value": {
+        "kind": "number",
+        "examples": [
+          1
+        ],
+        "min": 0,
+        "max": 2
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "expert",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。 对应游戏内图形设置，建议直接在游戏里改。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Sun shadow coverage",
+      "description_en": "Sun shadow coverage (the in-game Sun Shadow Coverage).",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested. Matches an in-game graphics setting; changing it in game is recommended.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "csm_cascade_res",
+      "flag": "+csm_cascade_res",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "太阳阴影精度",
+      "description_zh": "太阳阴影分辨率。",
+      "category": "cvar_perf",
+      "value": {
+        "kind": "number",
+        "examples": [
+          512,
+          1024
+        ],
+        "min": 0,
+        "max": null
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "expert",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。 对应游戏内图形设置，建议直接在游戏里改。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Sun shadow detail",
+      "description_en": "Sun shadow resolution.",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested. Matches an in-game graphics setting; changing it in game is recommended.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "shadow_enable",
+      "flag": "+shadow_enable",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "动态阴影",
+      "description_zh": "是否开启动态阴影。",
+      "category": "cvar_perf",
+      "value": {
+        "kind": "enum",
+        "choices": [
+          {
+            "value": 0,
+            "label_zh": "关",
+            "label_en": "Off"
+          },
+          {
+            "value": 1,
+            "label_zh": "开",
+            "label_en": "On"
+          }
+        ]
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "expert",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。 对应游戏内图形设置，建议直接在游戏里改。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Dynamic shadows",
+      "description_en": "Dynamic shadows on/off.",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested. Matches an in-game graphics setting; changing it in game is recommended.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "shadow_depth_dimen_min",
+      "flag": "+shadow_depth_dimen_min",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "点光源阴影精度下限",
+      "description_zh": "动态点光源阴影的最小分辨率。",
+      "category": "cvar_perf",
+      "value": {
+        "kind": "number",
+        "examples": []
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "expert",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。 对应游戏内图形设置，建议直接在游戏里改。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Spot shadow detail min",
+      "description_en": "Minimum resolution for dynamic spot shadows.",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested. Matches an in-game graphics setting; changing it in game is recommended.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "shadow_depth_upres_factor_max",
+      "flag": "+shadow_depth_upres_factor_max",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "点光源阴影精度倍率",
+      "description_zh": "动态点光源阴影的最大放大倍率。",
+      "category": "cvar_perf",
+      "value": {
+        "kind": "number",
+        "examples": []
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "expert",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。 对应游戏内图形设置，建议直接在游戏里改。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Spot shadow upres factor",
+      "description_en": "Maximum upres factor for dynamic spot shadows.",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested. Matches an in-game graphics setting; changing it in game is recommended.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "shadow_maxdynamic",
+      "flag": "+shadow_maxdynamic",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "动态阴影数量",
+      "description_zh": "同时显示的动态阴影数量上限。",
+      "category": "cvar_perf",
+      "value": {
+        "kind": "number",
+        "examples": []
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "expert",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。 对应游戏内图形设置，建议直接在游戏里改。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Max dynamic shadows",
+      "description_en": "Maximum number of dynamic shadows.",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested. Matches an in-game graphics setting; changing it in game is recommended.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "ssao_enabled",
+      "flag": "+ssao_enabled",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "环境光遮蔽",
+      "description_zh": "环境光遮蔽（SSAO）开关。",
+      "category": "cvar_perf",
+      "value": {
+        "kind": "enum",
+        "choices": [
+          {
+            "value": 0,
+            "label_zh": "关",
+            "label_en": "Off"
+          },
+          {
+            "value": 1,
+            "label_zh": "开",
+            "label_en": "On"
+          }
+        ]
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "expert",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。 对应游戏内图形设置，建议直接在游戏里改。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Ambient occlusion",
+      "description_en": "Ambient occlusion (SSAO) on/off.",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested. Matches an in-game graphics setting; changing it in game is recommended.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "particle_cpu_level",
+      "flag": "+particle_cpu_level",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "特效细节",
+      "description_zh": "粒子特效细节等级（对应游戏内“特效细节”）。",
+      "category": "cvar_perf",
+      "value": {
+        "kind": "number",
+        "examples": [
+          0,
+          1,
+          2
+        ],
+        "min": 0,
+        "max": 2
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "expert",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。 对应游戏内图形设置，建议直接在游戏里改。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Effects detail",
+      "description_en": "Particle effects detail level (the in-game Effects Detail).",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested. Matches an in-game graphics setting; changing it in game is recommended.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "noise_filter_scale",
+      "flag": "+noise_filter_scale",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "噪点过滤",
+      "description_zh": "画面噪点过滤强度。",
+      "category": "cvar_perf",
+      "value": {
+        "kind": "number",
+        "examples": []
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "expert",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。 对应游戏内图形设置，建议直接在游戏里改。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Noise filter",
+      "description_en": "Image noise filter strength.",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested. Matches an in-game graphics setting; changing it in game is recommended.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "mat_global_lighting",
+      "flag": "+mat_global_lighting",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "全局光照",
+      "description_zh": "全局光照开关（名称推断）。",
+      "category": "cvar_perf",
+      "value": {
+        "kind": "enum",
+        "choices": [
+          {
+            "value": 0,
+            "label_zh": "关",
+            "label_en": "Off"
+          },
+          {
+            "value": 1,
+            "label_zh": "开",
+            "label_en": "On"
+          }
+        ]
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "expert",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。 对应游戏内图形设置，建议直接在游戏里改。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Global lighting",
+      "description_en": "Global lighting on/off (inferred from the name).",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested. Matches an in-game graphics setting; changing it in game is recommended.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "mat_mip_linear",
+      "flag": "+mat_mip_linear",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "纹理过滤（Mip 线性）",
+      "description_zh": "Mip 贴图线性过滤开关。",
+      "category": "cvar_perf",
+      "value": {
+        "kind": "enum",
+        "choices": [
+          {
+            "value": 0,
+            "label_zh": "关",
+            "label_en": "Off"
+          },
+          {
+            "value": 1,
+            "label_zh": "开",
+            "label_en": "On"
+          }
+        ]
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "expert",
+      "risk": {
+        "level": "low"
+      },
+      "exclusive_group": null,
+      "notes_zh": "游戏设置文件（settings.cfg / videoconfig.txt）里的同名项，Steam 正式版程序里确认存在。启动项只在启动时设一次，之后游戏内设置和设置文件可能把它改回去；效果没有实测。 对应游戏内图形设置，建议直接在游戏里改。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Mip linear filtering",
+      "description_en": "Linear mipmap filtering on/off.",
+      "notes_en": "Same name as an entry in the game's settings files (settings.cfg / videoconfig.txt); confirmed in the Steam binary. A launch option only sets it once at startup, and the in-game settings or settings files may change it back; effect not tested. Matches an in-game graphics setting; changing it in game is recommended.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "mat_fullbright",
+      "flag": "+mat_fullbright",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "全亮模式",
+      "description_zh": "改变画面可见度或声音遮挡的变量。",
+      "category": "cvar_perf",
+      "value": {
+        "kind": "number"
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "hidden",
+      "risk": {
+        "level": "high",
+        "note_zh": "会影响可见度或听声辨位，属于作弊性质的改动。正式服通常锁定这类变量，强行修改可能被反作弊标记。不要使用。",
+        "note_en": "Affects visibility or sound positioning, which counts as cheating. Retail servers usually lock these; forcing them may get flagged by anti-cheat. Don't use."
+      },
+      "exclusive_group": null,
+      "notes_zh": "Steam 正式版程序里存在。App 不提供勾选，只在导入时提醒删除。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Fullbright",
+      "description_en": "Changes visibility or sound occlusion.",
+      "notes_en": "Exists in the Steam binary. Not selectable; the importer only warns you to remove it.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "fog_enable",
+      "flag": "+fog_enable",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "雾效开关",
+      "description_zh": "改变画面可见度或声音遮挡的变量。",
+      "category": "cvar_perf",
+      "value": {
+        "kind": "number"
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "hidden",
+      "risk": {
+        "level": "high",
+        "note_zh": "会影响可见度或听声辨位，属于作弊性质的改动。正式服通常锁定这类变量，强行修改可能被反作弊标记。不要使用。",
+        "note_en": "Affects visibility or sound positioning, which counts as cheating. Retail servers usually lock these; forcing them may get flagged by anti-cheat. Don't use."
+      },
+      "exclusive_group": null,
+      "notes_zh": "Steam 正式版程序里存在。App 不提供勾选，只在导入时提醒删除。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Fog toggle",
+      "description_en": "Changes visibility or sound occlusion.",
+      "notes_en": "Exists in the Steam binary. Not selectable; the importer only warns you to remove it.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "r_drawparticles",
+      "flag": "+r_drawparticles",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "绘制粒子",
+      "description_zh": "改变画面可见度或声音遮挡的变量。",
+      "category": "cvar_perf",
+      "value": {
+        "kind": "number"
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "hidden",
+      "risk": {
+        "level": "high",
+        "note_zh": "会影响可见度或听声辨位，属于作弊性质的改动。正式服通常锁定这类变量，强行修改可能被反作弊标记。不要使用。",
+        "note_en": "Affects visibility or sound positioning, which counts as cheating. Retail servers usually lock these; forcing them may get flagged by anti-cheat. Don't use."
+      },
+      "exclusive_group": null,
+      "notes_zh": "Steam 正式版程序里存在。App 不提供勾选，只在导入时提醒删除。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Draw particles",
+      "description_en": "Changes visibility or sound occlusion.",
+      "notes_en": "Exists in the Steam binary. Not selectable; the importer only warns you to remove it.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "r_dynamic",
+      "flag": "+r_dynamic",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "动态光照",
+      "description_zh": "改变画面可见度或声音遮挡的变量。",
+      "category": "cvar_perf",
+      "value": {
+        "kind": "number"
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "hidden",
+      "risk": {
+        "level": "high",
+        "note_zh": "会影响可见度或听声辨位，属于作弊性质的改动。正式服通常锁定这类变量，强行修改可能被反作弊标记。不要使用。",
+        "note_en": "Affects visibility or sound positioning, which counts as cheating. Retail servers usually lock these; forcing them may get flagged by anti-cheat. Don't use."
+      },
+      "exclusive_group": null,
+      "notes_zh": "Steam 正式版程序里存在。App 不提供勾选，只在导入时提醒删除。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Dynamic lighting",
+      "description_en": "Changes visibility or sound occlusion.",
+      "notes_en": "Exists in the Steam binary. Not selectable; the importer only warns you to remove it.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "mat_picmip",
+      "flag": "+mat_picmip",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "纹理降级",
+      "description_zh": "改变画面可见度或声音遮挡的变量。",
+      "category": "cvar_perf",
+      "value": {
+        "kind": "number"
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "hidden",
+      "risk": {
+        "level": "high",
+        "note_zh": "会影响可见度或听声辨位，属于作弊性质的改动。正式服通常锁定这类变量，强行修改可能被反作弊标记。不要使用。",
+        "note_en": "Affects visibility or sound positioning, which counts as cheating. Retail servers usually lock these; forcing them may get flagged by anti-cheat. Don't use."
+      },
+      "exclusive_group": null,
+      "notes_zh": "Steam 正式版程序里存在。App 不提供勾选，只在导入时提醒删除。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Texture mip bias",
+      "description_en": "Changes visibility or sound occlusion.",
+      "notes_en": "Exists in the Steam binary. Not selectable; the importer only warns you to remove it.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "miles_occlusion",
+      "flag": "+miles_occlusion",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "声音遮挡",
+      "description_zh": "改变画面可见度或声音遮挡的变量。",
+      "category": "cvar_perf",
+      "value": {
+        "kind": "number"
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "hidden",
+      "risk": {
+        "level": "high",
+        "note_zh": "会影响可见度或听声辨位，属于作弊性质的改动。正式服通常锁定这类变量，强行修改可能被反作弊标记。不要使用。",
+        "note_en": "Affects visibility or sound positioning, which counts as cheating. Retail servers usually lock these; forcing them may get flagged by anti-cheat. Don't use."
+      },
+      "exclusive_group": null,
+      "notes_zh": "Steam 正式版程序里存在。App 不提供勾选，只在导入时提醒删除。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Sound occlusion",
+      "description_en": "Changes visibility or sound occlusion.",
+      "notes_en": "Exists in the Steam binary. Not selectable; the importer only warns you to remove it.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
+      "id": "miles_occlusion_force",
+      "flag": "+miles_occlusion_force",
+      "prefix": "+",
+      "aliases": [],
+      "name_zh": "强制声音遮挡",
+      "description_zh": "改变画面可见度或声音遮挡的变量。",
+      "category": "cvar_perf",
+      "value": {
+        "kind": "number"
+      },
+      "syntax": "{flag} {value}",
+      "status": "untested",
+      "confidence": "low",
+      "ui_tier": "hidden",
+      "risk": {
+        "level": "high",
+        "note_zh": "会影响可见度或听声辨位，属于作弊性质的改动。正式服通常锁定这类变量，强行修改可能被反作弊标记。不要使用。",
+        "note_en": "Affects visibility or sound positioning, which counts as cheating. Retail servers usually lock these; forcing them may get flagged by anti-cheat. Don't use."
+      },
+      "exclusive_group": null,
+      "notes_zh": "Steam 正式版程序里存在。App 不提供勾选，只在导入时提醒删除。",
+      "sources": [
+        "steam_binary_scan",
+        "r5r_s30_binary_scan"
+      ],
+      "name_en": "Force sound occlusion",
+      "description_en": "Changes visibility or sound occlusion.",
+      "notes_en": "Exists in the Steam binary. Not selectable; the importer only warns you to remove it.",
+      "found_in_s30_binary": true,
+      "found_in_steam_binary": true
+    },
+    {
       "id": "allowdebug",
       "flag": "-allowdebug",
       "prefix": "-",
@@ -10019,6 +12019,22 @@
       "title": "FOV steam",
       "url": "https://forums.ea.com/discussions/apex-legends-general-discussion-en/fov-steam/13329987",
       "date": "未标注"
+    },
+    {
+      "id": "gamersdecide",
+      "type": "community",
+      "publisher": "GamersDecide",
+      "title": "[Top 25] Apex Legends Best Launch Options That Give You An Advantage",
+      "url": "https://gamersdecide.com/articles/apex-legends-best-launch-options",
+      "date": "2023-05-28"
+    },
+    {
+      "id": "ea_forum_reticle_bug",
+      "type": "community",
+      "publisher": "EA 论坛（玩家 bug 报告）",
+      "title": "Reticle changes to black every launch",
+      "url": "https://forums.ea.com/idea/apex-legends-bug-reports-en/reticle-changes-to-black-every-launch/11875084",
+      "date": "约 2025"
     }
   ],
   "status_legend_en": {

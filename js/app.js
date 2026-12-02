@@ -116,6 +116,7 @@
         }
       }
     }
+    if (v.pattern && !new RegExp(v.pattern).test(s)) return { ok: false, msg: t("badFormat") };
     if (v.kind === "enum") {
       var okChoice = v.choices.some(function (c) { return String(c.value) === s; });
       if (!okChoice) return { ok: false, msg: t("needValue") };
