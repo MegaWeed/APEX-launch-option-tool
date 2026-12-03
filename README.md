@@ -55,15 +55,16 @@
 
 ### 数据从哪来
 
-清单在 `data/apex_launch_options.json`，共 344 项。来源包括：
+清单在 `data/apex_launch_options.json`，共 484 项。来源包括：
 
 - EA 官方帮助页（`+fps_max`）
 - Respawn 随游戏安装的 LiveAPI 说明文档
 - 多个社区启动项清单，每一条都写明了出处和日期
 - 对照 Steam 版游戏程序（v3.0.2.40，2026-11-18）里实际存在的参数名，用来剔除老攻略里已经不存在的参数（比如 `-refresh`、`-forcenovsync`、`-preload`）。只读取，不运行、不修改游戏。
 - 再和 R5R 社区客户端（S30 赛季，2026-09-16 构建）的程序对照：两边的启动开关只差一个，Steam 版删掉了 `-EOS_FORCE_ANTICHEATCLIENTNULL`（换成 Javelin 反作弊之后的事）。只有 R5R 客户端才有的参数单独列在 JSON 的 `community_sdk_only_flags` 里，Steam 版用不了。
+- 在 R5R S30 客户端离线运行时，只读导出了完整的控制台变量表（3921 个变量），包括每个变量的默认值、范围和标记。带 DEVELOPMENTONLY / CHEAT / HIDDEN 标记的变量在正式版里一般改不了，App 里会注明；没有被锁定、Steam 版程序里也有的设置类变量补进了实验项。原始数据在 `tools/runtime_s30_cvars.json`。
 
-游戏更新后，可以用 `tools/` 里的脚本重新生成数据，步骤写在 `tools/build_launch_options.py` 开头。
+游戏更新后，可以用 `tools/` 里的脚本重新生成数据，步骤写在 `tools/build_launch_options.py` 开头（生成后再跑 `runtime_merge.py` 合并运行时数据）。
 
 ### 从源码运行或打包
 
@@ -129,15 +130,16 @@ Only `+fps_max` and the LiveAPI options are officially documented today. Apex ha
 
 ### Where the data comes from
 
-The list lives in `data/apex_launch_options.json` (344 options). Sources:
+The list lives in `data/apex_launch_options.json` (484 options). Sources:
 
 - EA's help page (`+fps_max`)
 - Respawn's LiveAPI documentation that ships with the game
 - Several community launch-option lists, each entry citing its source and date
 - A check against the option names present in the Steam game executable (v3.0.2.40, 2026-11-18), used to drop options that no longer exist (e.g. `-refresh`, `-forcenovsync`, `-preload`). Read-only; the game was never run or modified.
 - A comparison with the R5R community client (Season 30, built 2026-09-16): the two have the same launch switches except one, `-EOS_FORCE_ANTICHEATCLIENTNULL`, which the Steam build dropped after the move to Javelin. Options that exist only in the R5R client are listed separately under `community_sdk_only_flags` in the JSON and don't work on Steam.
+- A read-only dump of the full console-variable table (3921 cvars) from the R5R S30 client running offline, with each variable's default, range and flags. Variables flagged DEVELOPMENTONLY / CHEAT / HIDDEN normally can't be changed in retail and are marked as such; unlocked settings that also exist in the Steam binary were added as experimental options. Raw data: `tools/runtime_s30_cvars.json`.
 
-After a game update, regenerate the data with the scripts in `tools/`; the steps are at the top of `tools/build_launch_options.py`.
+After a game update, regenerate the data with the scripts in `tools/`; the steps are at the top of `tools/build_launch_options.py` (then run `runtime_merge.py` to merge the runtime data).
 
 ### Run or build from source
 

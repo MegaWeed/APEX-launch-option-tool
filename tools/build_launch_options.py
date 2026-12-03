@@ -5,7 +5,8 @@
   strings -a -n 3 "<R5R S30 客户端>/r5apex_dx12.exe" > s30_strings.txt
   strings -a -n 3 "<Steam 版 r5apex_dx12.exe 的副本>" > steam_strings.txt
   python3 -I build_launch_options.py raw.json s30_strings.txt steam_strings.txt
-  python3 -I i18n_en.py raw.json ../data/apex_launch_options.json
+  python3 -I i18n_en.py raw.json i18n.json
+  python3 -I runtime_merge.py i18n.json runtime_s30_cvars.json steam_strings.txt ../data/apex_launch_options.json
   python3 -I make_options_js.py ../data/apex_launch_options.json ../data/options.js
 """
 import json, sys
