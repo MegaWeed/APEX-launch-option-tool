@@ -8270,6 +8270,11 @@
             "value": "255 255 255",
             "label_zh": "白色",
             "label_en": "White"
+          },
+          {
+            "value": "2147483648 2147483648 2147483648",
+            "label_zh": "BUG 准星",
+            "label_en": "Bug reticle"
           }
         ]
       },
@@ -8281,17 +8286,18 @@
         "level": "low"
       },
       "exclusive_group": null,
-      "notes_zh": "游戏程序里确认有 reticle_color 这个变量。超出 0–255 的写法（如 -255、1255）是社区用来让颜色更“亮”的技巧，出自 GamersDecide（2023-05），没有找到实测对比。EA 论坛有玩家报告过准星颜色每次启动被重置的 bug，启动项写入的值也可能被游戏设置覆盖。另见下面的 +reticle。",
+      "notes_zh": "游戏程序里确认有 reticle_color 这个变量。超出 0–255 的写法（如 -255、1255）是社区用来让颜色更“亮”的技巧，出自 GamersDecide（2023-05），没有找到实测对比。EA 论坛有玩家报告过准星颜色每次启动被重置的 bug，启动项写入的值也可能被游戏设置覆盖。“BUG 准星”预设（2147483648 2147483648 2147483648）就是社区说的 BUG 准星启动项，实测会改变准星。2147483648 是 2 的 31 次方，超出了颜色数值能存的范围，推测游戏读进来时溢出，准星才显示异常；没有官方说明，不想要了删掉即可恢复。",
       "sources": [
         "gamersdecide",
         "ea_forum_reticle_bug",
+        "user_report_reticle",
         "steam_binary_scan",
         "r5r_s30_runtime",
         "popular_survey"
       ],
       "name_en": "Reticle color",
       "description_en": "Sets the reticle (crosshair) color as +reticle_color \"R G B\" (red, green and blue separated by spaces).",
-      "notes_en": "reticle_color is confirmed in the game binary. Values outside 0–255 (like -255 or 1255) are a community trick to make the color 'brighter', from GamersDecide (2023-05); no tested comparison found. EA forum players have reported a bug where the reticle color resets on every launch, and the game settings may override the launch-option value. See also +reticle below.",
+      "notes_en": "reticle_color is confirmed in the game binary. Values outside 0–255 (like -255 or 1255) are a community trick to make the color 'brighter', from GamersDecide (2023-05); no tested comparison found. EA forum players have reported a bug where the reticle color resets on every launch, and the game settings may override the launch-option value. The 'Bug reticle' preset (2147483648 2147483648 2147483648) is the community's bug-reticle launch option and does change the reticle in testing. 2147483648 is 2^31, past what the color value can hold, so presumably it overflows when the game reads it and the reticle renders oddly (a guess; no official explanation), and removing it restores the normal reticle.",
       "found_in_s30_binary": true,
       "found_in_steam_binary": true,
       "runtime": {
@@ -10667,41 +10673,6 @@
         "flags": "0x00000002",
         "flag_names": "DEVELOPMENTONLY"
       }
-    },
-    {
-      "id": "reticle",
-      "flag": "+reticle",
-      "prefix": "+",
-      "aliases": [],
-      "name_zh": "准星（reticle）",
-      "description_zh": "社区流传的准星启动项，常见写法是 +reticle 2147483648。",
-      "category": "display",
-      "value": {
-        "kind": "int",
-        "examples": [
-          2147483648
-        ]
-      },
-      "syntax": "{flag} {value}",
-      "status": "disputed",
-      "confidence": "low",
-      "ui_tier": "advanced",
-      "risk": {
-        "level": "low"
-      },
-      "exclusive_group": null,
-      "notes_zh": "没有找到任何公开资料说明它的作用，但实测启动后准星确实有变化。奇怪的是，Steam 正式版程序里搜不到 reticle 这个单独的变量名（只有 reticle_color），所以生效的原理不明，可能是游戏把它匹配到了别的变量。2147483648 正好是 2 的 31 次方，EA 论坛有玩家报告准星颜色被重置成 -2147483648 的 bug，可能有关。效果和副作用都没有验证，不想要了删掉即可恢复。",
-      "sources": [
-        "user_report_reticle",
-        "ea_forum_reticle_bug",
-        "steam_binary_scan"
-      ],
-      "name_en": "Reticle",
-      "description_en": "A community reticle launch option, usually written as +reticle 2147483648.",
-      "notes_en": "No public documentation of what it does, but in testing the reticle does change after launch. Oddly, the Steam binary has no standalone variable named reticle (only reticle_color), so why it works is unknown; the game may match it to another variable. 2147483648 is exactly 2^31, and EA forum players have reported a bug where the reticle color resets to -2147483648, which may be related. Effect and side effects are unverified; remove it to go back.",
-      "found_in_s30_binary": false,
-      "found_in_steam_binary": false,
-      "runtime": null
     },
     {
       "id": "allowdebug",
@@ -18792,9 +18763,9 @@
       "id": "user_report_reticle",
       "type": "community",
       "publisher": "本项目作者实测反馈",
-      "title": "+reticle 2147483648 启动后准星有变化（未记录具体效果）",
+      "title": "+reticle_color \"2147483648 2147483648 2147483648\" 就是社区说的 BUG 准星",
       "url": null,
-      "date": "2026-12-02"
+      "date": "2026-12-03"
     },
     {
       "id": "r5r_s30_runtime",

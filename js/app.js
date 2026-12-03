@@ -195,7 +195,7 @@
       });
     } else {
       input = el("input", {
-        id: inputId, type: "text", inputmode: isNumeric(v.kind) ? "decimal" : null,
+        id: inputId, type: "text", inputmode: isNumeric(v.kind) ? "decimal" : null, class: v.quote ? "wide-in" : null,
         value: cur == null ? "" : cur, autocomplete: "off", spellcheck: "false",
         placeholder: v.default != null ? String(v.default) : (v.examples && v.examples.length ? String(v.examples[0]) : ""),
         oninput: onInput
@@ -478,6 +478,12 @@
       var val = inlineVal;
       if (val == null && (takesValue || !o) && i + 1 < toks.length && !isFlag(toks[i + 1])) {
         val = toks[i + 1]; i++;
+        // Multi-word values pasted without quotes, e.g. +reticle_color 255 0 0
+        if (o && o.value.quote && o.value.pattern) {
+          var re = new RegExp(o.value.pattern), j = i, joined = val;
+          while (!re.test(joined) && j + 1 < toks.length && !isFlag(toks[j + 1])) { j++; joined += " " + toks[j]; }
+          if (re.test(joined)) { val = joined; i = j; }
+        }
       }
       if (!o) { report.push({ kind: "unknown", flag: name, value: val }); continue; }
       var note = (o.risk["note_" + state.lang] || o.risk.note_zh) || L(o, "notes") || L(o, "description");
