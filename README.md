@@ -2,6 +2,8 @@
 
 [中文](#中文) · [English](#english)
 
+**在线使用 · Use online:** https://megaweed.github.io/APEX-launch-option-tool/
+
 ![screenshot](docs/screenshots/app-zh.png)
 
 ---
@@ -11,6 +13,8 @@
 一个给 **Steam 版 Apex Legends** 用的启动项选择工具。在菜单里勾选想要的启动项，填好参数（比如 `+fps_max` 填 `60`），然后一键复制，粘贴到 Steam 的“启动选项”里就行。
 
 ### 下载
+
+**在线使用**：直接打开 https://megaweed.github.io/APEX-launch-option-tool/ ，在浏览器里用，不用下载。
 
 到 [Releases](https://github.com/MegaWeed/APEX-launch-option-tool/releases/latest) 下载 `ApexLaunchHelper.exe`，双击就能运行，不用安装。
 
@@ -68,7 +72,7 @@
 
 ### 从源码运行或打包
 
-- 网页版：直接打开 `index.html`，不需要任何构建步骤。
+- 网页版：直接打开 `index.html`，不需要任何构建步骤。推送到 main 后，GitHub Pages 会自动更新在线版。
 - exe：用 [Neutralinojs](https://neutralino.js.org/) 打包，步骤见 [`desktop/BUILD.md`](desktop/BUILD.md)。
 
 ### 许可证
@@ -86,6 +90,8 @@
 A launch-option picker for **Apex Legends on Steam**. Tick the options you want in a menu, fill in values (for example `+fps_max` → `60`), copy the result, and paste it into Steam's Launch Options.
 
 ### Download
+
+**Use online**: open https://megaweed.github.io/APEX-launch-option-tool/ in your browser. Nothing to download.
 
 Get `ApexLaunchHelper.exe` from [Releases](https://github.com/MegaWeed/APEX-launch-option-tool/releases/latest) and double-click it. No install needed.
 
@@ -143,7 +149,7 @@ After a game update, regenerate the data with the scripts in `tools/`; the steps
 
 ### Run or build from source
 
-- Web version: open `index.html`. No build step.
+- Web version: open `index.html`. No build step. GitHub Pages updates the online version on every push to main.
 - exe: packaged with [Neutralinojs](https://neutralino.js.org/); see [`desktop/BUILD.md`](desktop/BUILD.md).
 
 ### License
