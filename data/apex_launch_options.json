@@ -310,6 +310,11 @@
   },
   "categories": [
     {
+      "id": "popular",
+      "name_zh": "常用启动项（论坛 / 社区最常推荐）",
+      "name_en": "Popular (most recommended in forums & community)"
+    },
+    {
       "id": "fps",
       "name_zh": "帧率与性能显示",
       "name_en": "FPS & performance overlay"
@@ -480,7 +485,8 @@
         "steam_guide_jowimp",
         "r5r_s30_binary_scan",
         "steam_binary_scan",
-        "r5r_s30_runtime"
+        "r5r_s30_runtime",
+        "popular_survey"
       ],
       "found_in_s30_binary": true,
       "found_in_steam_binary": true,
@@ -493,7 +499,8 @@
         "max": "",
         "flags": "0x00080000",
         "flag_names": "RELEASE"
-      }
+      },
+      "popular_rank": 2
     },
     {
       "id": "lobby_max_fps",
@@ -528,7 +535,8 @@
         "apexdb",
         "r5r_s30_binary_scan",
         "steam_binary_scan",
-        "r5r_s30_runtime"
+        "r5r_s30_runtime",
+        "popular_survey"
       ],
       "found_in_s30_binary": true,
       "found_in_steam_binary": true,
@@ -541,7 +549,8 @@
         "max": "",
         "flags": "0x40000000",
         "flag_names": "CLIENTCMD_CAN_EXECUTE"
-      }
+      },
+      "popular_rank": 9
     },
     {
       "id": "cl_showfps",
@@ -589,7 +598,8 @@
         "note_binary_2026",
         "r5r_s30_binary_scan",
         "steam_binary_scan",
-        "r5r_s30_runtime"
+        "r5r_s30_runtime",
+        "popular_survey"
       ],
       "found_in_s30_binary": true,
       "found_in_steam_binary": true,
@@ -602,7 +612,8 @@
         "max": "",
         "flags": "0x00000002",
         "flag_names": "DEVELOPMENTONLY"
-      }
+      },
+      "popular_rank": 7
     },
     {
       "id": "fullscreen",
@@ -634,13 +645,15 @@
         "fpstweak",
         "steam_guide_jowimp",
         "apexdb",
-        "steam_binary_scan"
+        "steam_binary_scan",
+        "popular_survey"
       ],
       "found_in_s30_binary": true,
       "found_in_steam_binary": true,
       "name_en": "Force fullscreen (exclusive)",
       "description_en": "Starts the game in exclusive fullscreen.",
-      "notes_en": "Useful when Windows keeps switching the game to borderless. The in-game Display Mode setting does the same. Alias -full also exists in the binary."
+      "notes_en": "Useful when Windows keeps switching the game to borderless. The in-game Display Mode setting does the same. Alias -full also exists in the binary.",
+      "popular_rank": 3
     },
     {
       "id": "windowed",
@@ -1103,37 +1116,40 @@
         "gamertagzero",
         "steam_guide_intro",
         "r5r_s30_binary_scan",
-        "steam_binary_scan"
+        "steam_binary_scan",
+        "popular_survey"
       ],
       "found_in_s30_binary": true,
       "found_in_steam_binary": true,
       "name_en": "Skip intro videos",
       "description_en": "Skips the EA / Respawn intro videos at launch.",
-      "notes_en": "Several 2026 sources (binary analysis, FpsTweak, GhostCFG) say it works; GamerTagZero (Dec 2024) and a 2021 Steam guide author said it didn't; apexdb mentions a 2019 report of it blocking launch after a patch. -novid is confirmed in the retail binary (-novideo is not). Harmless: worst case it does nothing."
+      "notes_en": "Several 2026 sources (binary analysis, FpsTweak, GhostCFG) say it works; GamerTagZero (Dec 2024) and a 2021 Steam guide author said it didn't; apexdb mentions a 2019 report of it blocking launch after a patch. -novid is confirmed in the retail binary (-novideo is not). Harmless: worst case it does nothing.",
+      "popular_rank": 1
     },
     {
       "id": "dev",
       "flag": "-dev",
       "prefix": "-",
       "aliases": [],
-      "name_zh": "开发者模式（跳过片头）",
-      "description_zh": "跳过片头，直接进“点击继续”界面。",
-      "category": "startup",
+      "name_zh": "开发者模式（-dev，已失效）",
+      "description_zh": "老攻略说它能跳过开场动画，现在已经不行了。",
+      "category": "legacy",
       "value": {
         "kind": "none"
       },
       "syntax": "{flag}",
-      "status": "community_working",
-      "confidence": "medium",
-      "ui_tier": "advanced",
+      "status": "no_effect",
+      "confidence": "high",
+      "ui_tier": "hidden",
       "risk": {
-        "level": "medium",
-        "note_zh": "有玩家报告加了以后对局中随机崩溃（2021），GamerTagZero 作者不推荐。",
-        "note_en": "Some players reported random crashes in matches with it (2021); GamerTagZero's author doesn't recommend it."
+        "level": "low",
+        "note_zh": "已经不能跳过开场动画了，留着没用，可以删掉。",
+        "note_en": "It no longer skips the intro, so it does nothing; you can remove it."
       },
       "exclusive_group": null,
-      "notes_zh": "通常 -novid 就够了。旧说法“可修复低端显卡崩溃”没有官方依据。 正式版程序里确认存在。",
+      "notes_zh": "通常 -novid 就够了。旧说法“可修复低端显卡崩溃”没有官方依据。 正式版程序里确认存在。 以前的风险提示：有玩家报告加了以后对局中随机崩溃（2021），GamerTagZero 作者不推荐。 2026-12 实测：加了 -dev 开场动画照样播放，已不能跳过，所以改为已失效。参数名在正式版程序里还在，但没有可见效果。",
       "sources": [
+        "user_report_dev",
         "steam_guide_intro",
         "prosettings",
         "apexseasons",
@@ -1145,9 +1161,9 @@
       ],
       "found_in_s30_binary": true,
       "found_in_steam_binary": true,
-      "name_en": "Developer mode (skips intro)",
-      "description_en": "Skips the intro and goes straight to the 'click to continue' screen.",
-      "notes_en": "-novid is usually enough. The old claim that it fixes crashes on low-end GPUs has no official basis. Confirmed in the binary."
+      "name_en": "Developer mode (-dev, no longer works)",
+      "description_en": "Old guides say it skips the intro videos; it no longer does.",
+      "notes_en": "-novid is usually enough. The old claim that it fixes crashes on low-end GPUs has no official basis. Confirmed in the binary. Earlier warning: Some players reported random crashes in matches with it (2021); GamerTagZero's author doesn't recommend it. Tested 2026-12: the intro still plays with -dev, so it is now marked as no effect. The name is still in the retail binary, but it does nothing visible."
     },
     {
       "id": "nomenuvid",
@@ -1270,13 +1286,15 @@
         "steam_guide_jowimp",
         "apexdb",
         "r5r_s30_binary_scan",
-        "steam_binary_scan"
+        "steam_binary_scan",
+        "popular_survey"
       ],
       "found_in_s30_binary": true,
       "found_in_steam_binary": true,
       "name_en": "High process priority",
       "description_en": "Asks Windows to run the game at High process priority.",
-      "notes_en": "GhostCFG calls it 'harmless, frequently overstated'. Confirmed in the binary (so is -low)."
+      "notes_en": "GhostCFG calls it 'harmless, frequently overstated'. Confirmed in the binary (so is -low).",
+      "popular_rank": 4
     },
     {
       "id": "no_render_on_input_thread",
@@ -1303,13 +1321,15 @@
         "apexdb",
         "note_binary_2026",
         "steam_guide_jowimp",
-        "steam_binary_scan"
+        "steam_binary_scan",
+        "popular_survey"
       ],
       "found_in_s30_binary": true,
       "found_in_steam_binary": true,
       "name_en": "Don't render on the input thread",
       "description_en": "Moves rendering off the input thread.",
-      "notes_en": "Per patch notes quoted by a player (June 2025): default for CPUs with 8+ cores; can be added manually on fewer cores. The Sept 2026 binary-analysis author warns not to treat it as an 'input lag fix'. The official post (on X) could not be opened to double-check."
+      "notes_en": "Per patch notes quoted by a player (June 2025): default for CPUs with 8+ cores; can be added manually on fewer cores. The Sept 2026 binary-analysis author warns not to treat it as an 'input lag fix'. The official post (on X) could not be opened to double-check.",
+      "popular_rank": 8
     },
     {
       "id": "render_on_input_thread",
@@ -1920,7 +1940,8 @@
         "apexdb",
         "r5r_s30_binary_scan",
         "steam_binary_scan",
-        "r5r_s30_runtime"
+        "r5r_s30_runtime",
+        "popular_survey"
       ],
       "found_in_s30_binary": true,
       "found_in_steam_binary": true,
@@ -1933,7 +1954,8 @@
         "max": null,
         "flags": "0x40000000",
         "flag_names": "CLIENTCMD_CAN_EXECUTE"
-      }
+      },
+      "popular_rank": 6
     },
     {
       "id": "autoconfig",
@@ -7646,7 +7668,8 @@
       "sources": [
         "r5r_s30_binary_scan",
         "steam_binary_scan",
-        "r5r_s30_runtime"
+        "r5r_s30_runtime",
+        "popular_survey"
       ],
       "found_in_s30_binary": true,
       "found_in_steam_binary": true,
@@ -7659,7 +7682,8 @@
         "max": "",
         "flags": "0x00080000",
         "flag_names": "RELEASE"
-      }
+      },
+      "popular_rank": 10
     },
     {
       "id": "low",
@@ -8191,7 +8215,8 @@
         "mousesens_fov2",
         "ea_forum_fov",
         "steam_binary_scan",
-        "r5r_s30_runtime"
+        "r5r_s30_runtime",
+        "popular_survey"
       ],
       "name_en": "FOV scale (field of view)",
       "description_en": "Sets the field of view. It's the variable behind the in-game FOV slider (70–110); as a launch option it can go past 110, e.g. the popular 120.",
@@ -8204,7 +8229,8 @@
         "max": "1.7",
         "flags": "0x41000200",
         "flag_names": "USERINFO|ARCHIVE_PLAYERPROFILE|CLIENTCMD_CAN_EXECUTE"
-      }
+      },
+      "popular_rank": 5
     },
     {
       "id": "reticle_color",
@@ -8260,7 +8286,8 @@
         "gamersdecide",
         "ea_forum_reticle_bug",
         "steam_binary_scan",
-        "r5r_s30_runtime"
+        "r5r_s30_runtime",
+        "popular_survey"
       ],
       "name_en": "Reticle color",
       "description_en": "Sets the reticle (crosshair) color as +reticle_color \"R G B\" (red, green and blue separated by spaces).",
@@ -8273,7 +8300,8 @@
         "max": "",
         "flags": "0x41000000",
         "flag_names": "ARCHIVE_PLAYERPROFILE|CLIENTCMD_CAN_EXECUTE"
-      }
+      },
+      "popular_rank": 11
     },
     {
       "id": "sound_volume",
@@ -18775,6 +18803,22 @@
       "title": "R5R S30 运行时控制台变量表（3921 个变量、579 个命令，含标记、默认值、范围）",
       "url": null,
       "date": "2026-12-02"
+    },
+    {
+      "id": "user_report_dev",
+      "type": "community",
+      "publisher": "本项目作者实测反馈",
+      "title": "-dev 已经不能跳过开场动画",
+      "url": null,
+      "date": "2026-12-03"
+    },
+    {
+      "id": "popular_survey",
+      "type": "community",
+      "publisher": "本项目整理",
+      "title": "常用启动项排序依据：ProSettings、GamersDecide、PositionIsEverything 的启动项榜单，EA 论坛启动项讨论帖，B 站 APEX CFG 启动项专栏",
+      "url": "https://prosettings.net/blog/best-apex-legends-launch-commands/",
+      "date": "2026-12-03"
     }
   ],
   "status_legend_en": {

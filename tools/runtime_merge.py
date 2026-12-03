@@ -155,6 +155,37 @@ o["value"] = {"kind": "enum", "choices": [{"value": 0, "label_zh": "关", "label
 o["name_zh"], o["name_en"] = "显示帧数（showfps_enabled）", "Show FPS (showfps_enabled)"
 add_note(o, "名称推断是帧数显示开关；和 +cl_showfps 不同，它在运行时没有被锁定。", "Inferred from the name to toggle an FPS display; unlike +cl_showfps it isn't locked at runtime.")
 
+# ── -dev: no longer skips the intro (user test, 2026-12-03) ──
+d["sources"].append({"id": "user_report_dev", "type": "community", "publisher": "本项目作者实测反馈",
+    "title": "-dev 已经不能跳过开场动画", "url": None, "date": "2026-12-03"})
+o = opt("-dev")
+o.update(status="no_effect", ui_tier="hidden", category="legacy", confidence="high",
+         name_zh="开发者模式（-dev，已失效）", name_en="Developer mode (-dev, no longer works)",
+         description_zh="老攻略说它能跳过开场动画，现在已经不行了。",
+         description_en="Old guides say it skips the intro videos; it no longer does.")
+o["sources"].insert(0, "user_report_dev")
+old_risk = o["risk"]
+o["risk"] = {"level": "low", "note_zh": "已经不能跳过开场动画了，留着没用，可以删掉。",
+             "note_en": "It no longer skips the intro, so it does nothing; you can remove it."}
+add_note(o, "以前的风险提示：" + old_risk["note_zh"], "Earlier warning: " + old_risk["note_en"])
+add_note(o, "2026-12 实测：加了 -dev 开场动画照样播放，已不能跳过，所以改为已失效。参数名在正式版程序里还在，但没有可见效果。",
+         "Tested 2026-12: the intro still plays with -dev, so it is now marked as no effect. The name is still in the retail binary, but it does nothing visible.")
+
+# ── Popular options, ranked by how often forum / community guides recommend them ──
+d["sources"].append({"id": "popular_survey", "type": "community", "publisher": "本项目整理",
+    "title": "常用启动项排序依据：ProSettings、GamersDecide、PositionIsEverything 的启动项榜单，EA 论坛启动项讨论帖，B 站 APEX CFG 启动项专栏",
+    "url": "https://prosettings.net/blog/best-apex-legends-launch-commands/", "date": "2026-12-03"})
+POPULAR = ["-novid", "+fps_max", "-fullscreen", "-high", "+cl_fovScale", "+exec", "+cl_showfps",
+           "-no_render_on_input_thread", "+lobby_max_fps", "+miles_language", "+reticle_color"]
+for i, f in enumerate(POPULAR, 1):
+    o = opt(f)
+    assert o["ui_tier"] in ("basic", "advanced"), f
+    o["popular_rank"] = i
+    if "popular_survey" not in o["sources"]:
+        o["sources"].append("popular_survey")
+d["categories"].insert(0, {"id": "popular", "name_zh": "常用启动项（论坛 / 社区最常推荐）",
+                           "name_en": "Popular (most recommended in forums & community)"})
+
 d["runtime_dump"] = {"what_zh": rt["source"], "locked_flags": sorted(LOCK),
                      "note_zh": "DEVELOPMENTONLY / CHEAT / HIDDEN 标记的变量在正式版里一般改不了；每个 + 选项的 runtime 字段记录了运行时的标记、默认值和范围。"}
 json.dump(d, open(dst, "w", encoding="utf-8"), ensure_ascii=False, indent=2)

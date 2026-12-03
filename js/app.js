@@ -7,7 +7,7 @@
   var STORE_KEY = "apexLaunchHelper.v1";
 
   // Category display order: selectable groups first, reference-only groups last.
-  var CAT_ORDER = ["fps", "display", "startup", "cpu", "input", "audio", "config", "integration", "cvar_liveapi", "network",
+  var CAT_ORDER = ["popular", "fps", "display", "startup", "cpu", "input", "audio", "config", "integration", "cvar_liveapi", "network",
     "cvar_hud", "cvar_perf", "cvar_input", "cvar_anim", "cvar_audio",
     "legacy", "security", "not_apex", "render_internal", "debug_log", "memory", "platform", "devtools",
     "cvar_net"];
@@ -324,9 +324,10 @@
       if (!selectable && !reference) return;
       if (state.onlySelected && !state.selected.hasOwnProperty(o.flag)) return;
       if (!matches(o, q)) return;
-      var key = (reference ? "ref:" : "") + o.category;
+      var key = reference ? "ref:" + o.category : (o.popular_rank ? "popular" : o.category);
       (groups[key] = groups[key] || []).push(o);
     });
+    if (groups.popular) groups.popular.sort(function (a, b) { return a.popular_rank - b.popular_rank; });
     var keys = Object.keys(groups).sort(function (a, b) {
       var ra = a.indexOf("ref:") === 0 ? 1 : 0, rb = b.indexOf("ref:") === 0 ? 1 : 0;
       if (ra !== rb) return ra - rb;
