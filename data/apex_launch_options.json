@@ -8238,7 +8238,7 @@
       "prefix": "+",
       "aliases": [],
       "name_zh": "准星颜色",
-      "description_zh": "设置准星颜色，写法是 +reticle_color \"R G B\"（红 绿 蓝三个数，用空格隔开）。",
+      "description_zh": "设置准星颜色，写法是 +reticle_color \"R G B\"（红 绿 蓝三个数，用空格隔开）。加不加引号游戏都认。",
       "category": "display",
       "value": {
         "kind": "string",
@@ -8296,7 +8296,7 @@
         "popular_survey"
       ],
       "name_en": "Reticle color",
-      "description_en": "Sets the reticle (crosshair) color as +reticle_color \"R G B\" (red, green and blue separated by spaces).",
+      "description_en": "Sets the reticle (crosshair) color as +reticle_color \"R G B\" (red, green and blue separated by spaces). The game accepts it with or without quotes.",
       "notes_en": "reticle_color is confirmed in the game binary. Values outside 0–255 (like -255 or 1255) are a community trick to make the color 'brighter', from GamersDecide (2023-05); no tested comparison found. EA forum players have reported a bug where the reticle color resets on every launch, and the game settings may override the launch-option value. The 'Bug reticle' preset (2147483648 2147483648 2147483648) is the community's bug-reticle launch option and does change the reticle in testing. 2147483648 is 2^31, past what the color value can hold, so presumably it overflows when the game reads it and the reticle renders oddly (a guess; no official explanation), and removing it restores the normal reticle.",
       "found_in_s30_binary": true,
       "found_in_steam_binary": true,

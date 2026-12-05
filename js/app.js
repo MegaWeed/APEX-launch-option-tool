@@ -100,10 +100,18 @@
   function colon() { return state.lang === "zh" ? "：" : ": "; }
   function isNumeric(kind) { return kind === "int" || kind === "number"; }
 
+  // Quoted multi-number values (e.g. reticle color "R G B"): the game accepts them with or
+  // without quotes, so strip any quotes (straight or curly) and accept commas as separators.
+  function normValue(o, raw) {
+    var s = String(raw == null ? "" : raw).trim();
+    if (o.value && o.value.quote) s = s.replace(/["'\u201C\u201D\u2018\u2019]/g, "").replace(/[,\uFF0C]/g, " ").replace(/\s+/g, " ").trim();
+    return s;
+  }
+
   function validate(o, raw) {
     var v = o.value || { kind: "none" };
     if (v.kind === "none") return { ok: true };
-    var s = String(raw == null ? "" : raw).trim();
+    var s = normValue(o, raw);
     if (s === "") return { ok: false, msg: t(v.kind === "string" ? "needText" : "needValue") };
     if (isNumeric(v.kind)) {
       var special = v.special && Object.prototype.hasOwnProperty.call(v.special, s);
@@ -127,6 +135,7 @@
   function formatOption(o, value) {
     var v = o.value || { kind: "none" };
     if (v.kind === "none") return o.flag;
+    value = normValue(o, value);
     var val = (v.quote || /\s/.test(value)) ? '"' + value.replace(/"/g, "") + '"' : value;
     return (o.syntax || "{flag} {value}").replace("{flag}", o.flag).replace("{value}", val);
   }
@@ -454,7 +463,7 @@
   var importReport = null;   // [{kind, flag, value, note}]
 
   function tokenize(s) {
-    var out = [], re = /"([^"]*)"|(\S+)/g, m;
+    var out = [], re = /["\u201C\u201D]([^"\u201C\u201D]*)["\u201C\u201D]|(\S+)/g, m;
     while ((m = re.exec(s))) out.push(m[1] != null ? m[1] : m[2]);
     return out;
   }
@@ -481,8 +490,8 @@
         // Multi-word values pasted without quotes, e.g. +reticle_color 255 0 0
         if (o && o.value.quote && o.value.pattern) {
           var re = new RegExp(o.value.pattern), j = i, joined = val;
-          while (!re.test(joined) && j + 1 < toks.length && !isFlag(toks[j + 1])) { j++; joined += " " + toks[j]; }
-          if (re.test(joined)) { val = joined; i = j; }
+          while (!re.test(normValue(o, joined)) && j + 1 < toks.length && !isFlag(toks[j + 1])) { j++; joined += " " + toks[j]; }
+          if (re.test(normValue(o, joined))) { val = normValue(o, joined); i = j; }
         }
       }
       if (!o) { report.push({ kind: "unknown", flag: name, value: val }); continue; }

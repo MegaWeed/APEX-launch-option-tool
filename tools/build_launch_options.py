@@ -760,7 +760,7 @@ SOURCES.append({"id": "ea_forum_reticle_bug", "type": "community", "publisher": 
     "url": "https://forums.ea.com/idea/apex-legends-bug-reports-en/reticle-changes-to-black-every-launch/11875084", "date": "约 2025"})
 SOURCES.append({"id": "user_report_reticle", "type": "community", "publisher": "本项目作者实测反馈",
     "title": "+reticle_color \"2147483648 2147483648 2147483648\" 就是社区说的 BUG 准星", "url": None, "date": "2026-12-03"})
-add("+reticle_color", "准星颜色", "设置准星颜色，写法是 +reticle_color \"R G B\"（红 绿 蓝三个数，用空格隔开）。",
+add("+reticle_color", "准星颜色", "设置准星颜色，写法是 +reticle_color \"R G B\"（红 绿 蓝三个数，用空格隔开）。加不加引号游戏都认。",
     "display", "untested", "advanced", ["gamersdecide", "ea_forum_reticle_bug", "user_report_reticle"],
     value={"kind": "string", "quote": True, "pattern": "^-?\\d+ -?\\d+ -?\\d+$", "examples": [],
            "presets": [
@@ -774,7 +774,7 @@ add("+reticle_color", "准星颜色", "设置准星颜色，写法是 +reticle_c
     note="游戏程序里确认有 reticle_color 这个变量。超出 0–255 的写法（如 -255、1255）是社区用来让颜色更“亮”的技巧，出自 GamersDecide（2023-05），没有找到实测对比。"
          "EA 论坛有玩家报告过准星颜色每次启动被重置的 bug，启动项写入的值也可能被游戏设置覆盖。“BUG 准星”预设（2147483648 2147483648 2147483648）就是社区说的 BUG 准星启动项，实测会改变准星。2147483648 是 2 的 31 次方，超出了颜色数值能存的范围，推测游戏读进来时溢出，准星才显示异常；没有官方说明，不想要了删掉即可恢复。",
     name_en="Reticle color",
-    desc_en="Sets the reticle (crosshair) color as +reticle_color \"R G B\" (red, green and blue separated by spaces).",
+    desc_en="Sets the reticle (crosshair) color as +reticle_color \"R G B\" (red, green and blue separated by spaces). The game accepts it with or without quotes.",
     note_en="reticle_color is confirmed in the game binary. Values outside 0–255 (like -255 or 1255) are a community trick to make the color 'brighter', from GamersDecide (2023-05); no tested comparison found. "
             "EA forum players have reported a bug where the reticle color resets on every launch, and the game settings may override the launch-option value. The 'Bug reticle' preset (2147483648 2147483648 2147483648) is the community's bug-reticle launch option and does change the reticle in testing. 2147483648 is 2^31, past what the color value can hold, so presumably it overflows when the game reads it and the reticle renders oddly (a guess; no official explanation), and removing it restores the normal reticle.")
 
