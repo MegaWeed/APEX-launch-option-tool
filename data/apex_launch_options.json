@@ -8066,39 +8066,50 @@
       "flag": "+mat_letterbox_aspect_goal",
       "prefix": "+",
       "aliases": [],
-      "name_zh": "黑边目标宽高比",
-      "description_zh": "黑边目标宽高比（拉伸屏玩家常调）。",
-      "category": "cvar_hud",
+      "name_zh": "4:3 去黑边：黑边目标宽高比（mat_letterbox_aspect_goal）",
+      "description_zh": "加黑边的宽高比门槛：窗口宽高比低于这个值就加黑边（游戏自带说明），默认 1.6。",
+      "category": "display",
       "value": {
-        "kind": "number"
+        "kind": "number",
+        "presets": [
+          {
+            "value": 0,
+            "label_zh": "0（老攻略的去黑边写法）",
+            "label_en": "0 (old no-bars trick)"
+          }
+        ]
       },
       "syntax": "{flag} {value}",
-      "status": "untested",
+      "status": "disputed",
       "confidence": "medium",
-      "ui_tier": "hidden",
+      "ui_tier": "advanced",
       "risk": {
         "level": "low"
       },
       "exclusive_group": null,
-      "notes_zh": "2026-09 程序分析确认程序里存在，可以用 +名称 值 的形式写进启动项。作者提醒：能注入 ≠ 正式版允许修改 ≠ 值会被保留。 GhostCFG 提到过；正式版程序里存在。 运行时标记为 DEVELOPMENTONLY：正式版一般不允许修改这个变量，写进启动项大概率不生效。 游戏自带说明（英文原文）：Letterbox when the window aspect ratio is below this threshold",
+      "notes_zh": "2026-09 程序分析确认程序里存在，可以用 +名称 值 的形式写进启动项。作者提醒：能注入 ≠ 正式版允许修改 ≠ 值会被保留。 GhostCFG 提到过；正式版程序里存在。 运行时标记为 DEVELOPMENTONLY：正式版一般不允许修改这个变量，写进启动项大概率不生效。 游戏自带说明（英文原文）：Letterbox when the window aspect ratio is below this threshold 背景：屏幕（或窗口）的宽高比低于某个门槛时，游戏会在上下加黑边（letterbox）或左右加黑边（pillarbox），而不是把画面拉伸。拉伸屏玩家（比如 16:9 显示器玩 1440x1080 的 4:3）想去掉黑边，老攻略写的是 +mat_letterbox_aspect_goal 0 +mat_letterbox_aspect_threshold 0。EA 论坛约 2021 年起就有玩家说这两项失效，EA 员工也回复过“4:3 拉伸已经被修掉了”；现在的程序里已经没有 mat_letterbox_aspect_threshold 这个名字。现在想要拉伸，常见做法是在显卡控制面板里把缩放模式设为“全屏”并勾选“覆盖游戏的缩放模式”。这个变量在运行时被锁定（DEVELOPMENTONLY），所以老攻略的 +mat_letterbox_aspect_goal 0 现在基本没用。",
       "sources": [
         "note_binary_2026",
         "r5r_s30_binary_scan",
         "steam_binary_scan",
-        "r5r_s30_runtime"
+        "r5r_s30_runtime",
+        "ea_forum_43_bars",
+        "ea_forum_43_broken",
+        "popular_survey"
       ],
       "found_in_s30_binary": true,
       "found_in_steam_binary": true,
-      "name_en": "Letterbox aspect goal",
-      "description_en": "Target aspect ratio for letterboxing (tweaked by stretched-res players).",
-      "notes_en": "Confirmed in the game binary; can be written as +name value in launch options. Caveat from the binary analysis: injectable ≠ changeable in retail ≠ value kept. Mentioned by GhostCFG; exists in the binary. Runtime flags include DEVELOPMENTONLY: retail normally won't let you change it, so as a launch option it most likely does nothing. Engine help text: Letterbox when the window aspect ratio is below this threshold",
+      "name_en": "4:3 no black bars: letterbox aspect goal (mat_letterbox_aspect_goal)",
+      "description_en": "Letterbox threshold: bars are added when the window aspect ratio is below this value (engine help); default 1.6.",
+      "notes_en": "Confirmed in the game binary; can be written as +name value in launch options. Caveat from the binary analysis: injectable ≠ changeable in retail ≠ value kept. Mentioned by GhostCFG; exists in the binary. Runtime flags include DEVELOPMENTONLY: retail normally won't let you change it, so as a launch option it most likely does nothing. Engine help text: Letterbox when the window aspect ratio is below this threshold Background: when the screen or window aspect ratio is below a threshold, the game adds black bars (letterbox / pillarbox) instead of stretching. Old stretched-res guides (e.g. 4:3 1440x1080 on a 16:9 monitor) used +mat_letterbox_aspect_goal 0 +mat_letterbox_aspect_threshold 0 to remove the bars. EA forum players have reported them broken since about 2021, an EA staff reply said 4:3 stretch was patched out, and mat_letterbox_aspect_threshold no longer exists in the binary. Today the usual way to stretch is GPU scaling set to Full-screen with 'override the scaling mode set by games'. This variable is locked at runtime (DEVELOPMENTONLY), so the old +mat_letterbox_aspect_goal 0 most likely does nothing now.",
       "runtime": {
         "default": "1.6",
         "min": "",
         "max": "",
         "flags": "0x00000002",
         "flag_names": "DEVELOPMENTONLY"
-      }
+      },
+      "popular_rank": 12
     },
     {
       "id": "r_lod_switch_scale",
@@ -14728,31 +14739,46 @@
       "flag": "+mat_letterbox_aspect_min",
       "prefix": "+",
       "aliases": [],
-      "name_zh": "mat_letterbox_aspect_min",
-      "name_en": "mat_letterbox_aspect_min",
-      "description_zh": "运行时可修改的画面 / 性能变量（游戏没有中文说明）。游戏没有附带说明，用途只能按名称推断。",
-      "description_en": "Runtime-settable graphics / performance variable. No help text in the game; purpose inferred from the name.",
-      "category": "cvar_perf",
+      "name_zh": "4:3 去黑边：黑边门槛宽高比（mat_letterbox_aspect_min）",
+      "name_en": "4:3 no black bars: letterbox aspect threshold (mat_letterbox_aspect_min)",
+      "description_zh": "推测：画面宽高比低于这个值时加黑边，默认 1.59（约 16:10），可设范围 1–2。拉伸屏玩家可以试 1（4:3 = 1.33 就高于门槛，可能不再加黑边）。",
+      "description_en": "Inferred: black bars are added when the aspect ratio is below this value. Default 1.59 (about 16:10), range 1–2. Stretched-res players can try 1 (4:3 = 1.33 is then above it, so bars may go away).",
+      "category": "display",
       "value": {
         "kind": "number",
         "examples": [],
         "default": 1.59,
         "min": 1,
-        "max": 2
+        "max": 2,
+        "presets": [
+          {
+            "value": 1,
+            "label_zh": "1（尝试去掉 4:3 黑边）",
+            "label_en": "1 (try removing 4:3 bars)"
+          },
+          {
+            "value": 1.59,
+            "label_zh": "1.59（游戏默认）",
+            "label_en": "1.59 (game default)"
+          }
+        ]
       },
       "syntax": "{flag} {value}",
       "status": "untested",
       "confidence": "low",
-      "ui_tier": "expert",
+      "ui_tier": "advanced",
       "risk": {
         "level": "low"
       },
       "exclusive_group": null,
-      "notes_zh": "S30 社区客户端运行时导出：默认值 1.59，标记 CLIENTCMD_CAN_EXECUTE（没有被锁定）。Steam 正式版程序里也有这个名字。效果没有实测，游戏设置可能会把值改回去。",
-      "notes_en": "From the S30 runtime dump: default 1.59, flags CLIENTCMD_CAN_EXECUTE (not locked). The name also exists in the Steam binary. Effect not tested; game settings may change it back.",
+      "notes_zh": "S30 社区客户端运行时导出：默认值 1.59，标记 CLIENTCMD_CAN_EXECUTE（没有被锁定）。Steam 正式版程序里也有这个名字。效果没有实测，游戏设置可能会把值改回去。 背景：屏幕（或窗口）的宽高比低于某个门槛时，游戏会在上下加黑边（letterbox）或左右加黑边（pillarbox），而不是把画面拉伸。拉伸屏玩家（比如 16:9 显示器玩 1440x1080 的 4:3）想去掉黑边，老攻略写的是 +mat_letterbox_aspect_goal 0 +mat_letterbox_aspect_threshold 0。EA 论坛约 2021 年起就有玩家说这两项失效，EA 员工也回复过“4:3 拉伸已经被修掉了”；现在的程序里已经没有 mat_letterbox_aspect_threshold 这个名字。现在想要拉伸，常见做法是在显卡控制面板里把缩放模式设为“全屏”并勾选“覆盖游戏的缩放模式”。它和被锁定的 mat_letterbox_aspect_goal 是一组，而且没有被锁定（CLIENTCMD_CAN_EXECUTE），看起来是旧 threshold 的接班人。效果是按名称、默认值和范围推断的，没有找到实测；最小只能设到 1，设 0 会被压回 1。",
+      "notes_en": "From the S30 runtime dump: default 1.59, flags CLIENTCMD_CAN_EXECUTE (not locked). The name also exists in the Steam binary. Effect not tested; game settings may change it back. Background: when the screen or window aspect ratio is below a threshold, the game adds black bars (letterbox / pillarbox) instead of stretching. Old stretched-res guides (e.g. 4:3 1440x1080 on a 16:9 monitor) used +mat_letterbox_aspect_goal 0 +mat_letterbox_aspect_threshold 0 to remove the bars. EA forum players have reported them broken since about 2021, an EA staff reply said 4:3 stretch was patched out, and mat_letterbox_aspect_threshold no longer exists in the binary. Today the usual way to stretch is GPU scaling set to Full-screen with 'override the scaling mode set by games'. It pairs with the locked mat_letterbox_aspect_goal and is not locked (CLIENTCMD_CAN_EXECUTE), so it looks like the successor of the old threshold. The effect is inferred from the name, default and range; no test found. The minimum is 1, so 0 gets clamped to 1.",
       "sources": [
         "r5r_s30_runtime",
-        "steam_binary_scan"
+        "steam_binary_scan",
+        "ea_forum_43_bars",
+        "ea_forum_43_broken",
+        "popular_survey"
       ],
       "found_in_s30_binary": true,
       "found_in_steam_binary": true,
@@ -14762,7 +14788,8 @@
         "max": "2",
         "flags": "0x40000000",
         "flag_names": "CLIENTCMD_CAN_EXECUTE"
-      }
+      },
+      "popular_rank": 13
     },
     {
       "id": "rt_mat_minimize_on_alt_tab",
@@ -14808,15 +14835,25 @@
       "flag": "+mat_no_stretching",
       "prefix": "+",
       "aliases": [],
-      "name_zh": "mat_no_stretching",
-      "name_en": "mat_no_stretching",
-      "description_zh": "运行时可修改的画面 / 性能变量（游戏没有中文说明）。游戏没有附带说明，用途只能按名称推断。",
-      "description_en": "Runtime-settable graphics / performance variable. No help text in the game; purpose inferred from the name.",
+      "name_zh": "禁止拉伸画面（mat_no_stretching）",
+      "name_en": "Never stretch (mat_no_stretching)",
+      "description_zh": "设为 1 时画面永远不拉伸，按游戏分辨率加上下或左右黑边。2025-03 补丁说明里加的启动参数。",
+      "description_en": "When 1, the picture is never stretched; it always letterboxes or pillarboxes to the game resolution. Added as a launch argument in the March 2025 patch notes.",
       "category": "cvar_perf",
       "value": {
-        "kind": "number",
-        "examples": [],
-        "default": 0
+        "kind": "enum",
+        "choices": [
+          {
+            "value": 0,
+            "label_zh": "0（默认，允许拉伸）",
+            "label_en": "0 (default, stretching allowed)"
+          },
+          {
+            "value": 1,
+            "label_zh": "1（永不拉伸，加黑边）",
+            "label_en": "1 (never stretch, add bars)"
+          }
+        ]
       },
       "syntax": "{flag} {value}",
       "status": "untested",
@@ -14826,11 +14863,12 @@
         "level": "low"
       },
       "exclusive_group": null,
-      "notes_zh": "S30 社区客户端运行时导出：默认值 0，标记 CLIENTCMD_CAN_EXECUTE（没有被锁定）。Steam 正式版程序里也有这个名字。效果没有实测，游戏设置可能会把值改回去。",
-      "notes_en": "From the S30 runtime dump: default 0, flags CLIENTCMD_CAN_EXECUTE (not locked). The name also exists in the Steam binary. Effect not tested; game settings may change it back.",
+      "notes_zh": "S30 社区客户端运行时导出：默认值 0，标记 CLIENTCMD_CAN_EXECUTE（没有被锁定）。Steam 正式版程序里也有这个名字。效果没有实测，游戏设置可能会把值改回去。 据 EA 论坛玩家引用的 2025-03 补丁说明：“+mat_no_stretching 1 会阻止所有分辨率拉伸，总是按游戏分辨率加黑边”。和拉伸屏正好相反，想要拉伸就别加。有玩家报告换成 DX12 后不生效。",
+      "notes_en": "From the S30 runtime dump: default 0, flags CLIENTCMD_CAN_EXECUTE (not locked). The name also exists in the Steam binary. Effect not tested; game settings may change it back. Per the March 2025 patch note quoted on the EA forum: '+mat_no_stretching 1 prevents all resolution stretching and always letterboxes or pillarboxes'. The opposite of stretched res, so leave it out if you want stretching. One player reports it doesn't work since DX12.",
       "sources": [
         "r5r_s30_runtime",
-        "steam_binary_scan"
+        "steam_binary_scan",
+        "ea_forum_center_aspect"
       ],
       "found_in_s30_binary": true,
       "found_in_steam_binary": true,
@@ -14849,8 +14887,8 @@
       "aliases": [],
       "name_zh": "mat_wide_pillarbox",
       "name_en": "mat_wide_pillarbox",
-      "description_zh": "运行时可修改的画面 / 性能变量（游戏没有中文说明）。游戏没有附带说明，用途只能按名称推断。",
-      "description_en": "Runtime-settable graphics / performance variable. No help text in the game; purpose inferred from the name.",
+      "description_zh": "推测：超宽屏（比如 21:9）时是否左右加黑边，默认 1。没有找到公开资料。",
+      "description_en": "Inferred: whether to pillarbox (side bars) on ultrawide screens such as 21:9; default 1. No public documentation found.",
       "category": "cvar_perf",
       "value": {
         "kind": "number",
@@ -18774,6 +18812,30 @@
       "title": "R5R S30 运行时控制台变量表（3921 个变量、579 个命令，含标记、默认值、范围）",
       "url": null,
       "date": "2026-12-02"
+    },
+    {
+      "id": "ea_forum_43_bars",
+      "type": "community",
+      "publisher": "EA 论坛（玩家帖）",
+      "title": "Apex 4:3 without black bars",
+      "url": "https://forums.ea.com/discussions/apex-legends-technical-issues-en/apex-43-without-black-bars/5399161",
+      "date": "约 2019；官方回复约 2022"
+    },
+    {
+      "id": "ea_forum_43_broken",
+      "type": "community",
+      "publisher": "EA 论坛（玩家帖）",
+      "title": "I can't play 4:3 resolution on full screen",
+      "url": "https://forums.ea.com/discussions/apex-legends-technical-issues-en/i-cant-play-43-resolution-on-full-screen/5352105",
+      "date": "约 2021"
+    },
+    {
+      "id": "ea_forum_center_aspect",
+      "type": "community",
+      "publisher": "EA 论坛（玩家帖，引用 2025-03 补丁说明）",
+      "title": "Center Aspect Ratio not working as expected",
+      "url": "https://forums.ea.com/discussions/apex-legends-technical-issues-en/center-aspect-ratio-not-working-as-expected/13267510",
+      "date": "2025"
     },
     {
       "id": "user_report_dev",

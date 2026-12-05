@@ -149,6 +149,58 @@ for name in PICK:
     have.add(name.lower())
     added += 1
 
+# ── Letterbox / stretched-resolution variables (EA forum research, 2026-12-05) ──
+d["sources"] += [
+    {"id": "ea_forum_43_bars", "type": "community", "publisher": "EA 论坛（玩家帖）", "title": "Apex 4:3 without black bars",
+     "url": "https://forums.ea.com/discussions/apex-legends-technical-issues-en/apex-43-without-black-bars/5399161", "date": "约 2019；官方回复约 2022"},
+    {"id": "ea_forum_43_broken", "type": "community", "publisher": "EA 论坛（玩家帖）", "title": "I can't play 4:3 resolution on full screen",
+     "url": "https://forums.ea.com/discussions/apex-legends-technical-issues-en/i-cant-play-43-resolution-on-full-screen/5352105", "date": "约 2021"},
+    {"id": "ea_forum_center_aspect", "type": "community", "publisher": "EA 论坛（玩家帖，引用 2025-03 补丁说明）", "title": "Center Aspect Ratio not working as expected",
+     "url": "https://forums.ea.com/discussions/apex-legends-technical-issues-en/center-aspect-ratio-not-working-as-expected/13267510", "date": "2025"},
+]
+LB_ZH = ("背景：屏幕（或窗口）的宽高比低于某个门槛时，游戏会在上下加黑边（letterbox）或左右加黑边（pillarbox），而不是把画面拉伸。"
+         "拉伸屏玩家（比如 16:9 显示器玩 1440x1080 的 4:3）想去掉黑边，老攻略写的是 +mat_letterbox_aspect_goal 0 +mat_letterbox_aspect_threshold 0。"
+         "EA 论坛约 2021 年起就有玩家说这两项失效，EA 员工也回复过“4:3 拉伸已经被修掉了”；现在的程序里已经没有 mat_letterbox_aspect_threshold 这个名字。"
+         "现在想要拉伸，常见做法是在显卡控制面板里把缩放模式设为“全屏”并勾选“覆盖游戏的缩放模式”。")
+LB_EN = ("Background: when the screen or window aspect ratio is below a threshold, the game adds black bars (letterbox / pillarbox) instead of stretching. "
+         "Old stretched-res guides (e.g. 4:3 1440x1080 on a 16:9 monitor) used +mat_letterbox_aspect_goal 0 +mat_letterbox_aspect_threshold 0 to remove the bars. "
+         "EA forum players have reported them broken since about 2021, an EA staff reply said 4:3 stretch was patched out, and mat_letterbox_aspect_threshold no longer exists in the binary. "
+         "Today the usual way to stretch is GPU scaling set to Full-screen with 'override the scaling mode set by games'.")
+o = opt("+mat_letterbox_aspect_goal")
+o["sources"] += ["ea_forum_43_bars", "ea_forum_43_broken"]
+o.update(ui_tier="advanced", status="disputed", category="display",
+         name_zh="4:3 去黑边：黑边目标宽高比（mat_letterbox_aspect_goal）", name_en="4:3 no black bars: letterbox aspect goal (mat_letterbox_aspect_goal)")
+o["value"]["presets"] = [{"value": 0, "label_zh": "0（老攻略的去黑边写法）", "label_en": "0 (old no-bars trick)"}]
+o["description_zh"] = "加黑边的宽高比门槛：窗口宽高比低于这个值就加黑边（游戏自带说明），默认 1.6。"
+o["description_en"] = "Letterbox threshold: bars are added when the window aspect ratio is below this value (engine help); default 1.6."
+add_note(o, LB_ZH + "这个变量在运行时被锁定（DEVELOPMENTONLY），所以老攻略的 +mat_letterbox_aspect_goal 0 现在基本没用。",
+         LB_EN + " This variable is locked at runtime (DEVELOPMENTONLY), so the old +mat_letterbox_aspect_goal 0 most likely does nothing now.")
+o = opt("+mat_letterbox_aspect_min")
+o["sources"] += ["ea_forum_43_bars", "ea_forum_43_broken"]
+o.update(ui_tier="advanced", category="display")
+o["name_zh"] = "4:3 去黑边：黑边门槛宽高比（mat_letterbox_aspect_min）"
+o["name_en"] = "4:3 no black bars: letterbox aspect threshold (mat_letterbox_aspect_min)"
+o["description_zh"] = "推测：画面宽高比低于这个值时加黑边，默认 1.59（约 16:10），可设范围 1–2。拉伸屏玩家可以试 1（4:3 = 1.33 就高于门槛，可能不再加黑边）。"
+o["description_en"] = "Inferred: black bars are added when the aspect ratio is below this value. Default 1.59 (about 16:10), range 1–2. Stretched-res players can try 1 (4:3 = 1.33 is then above it, so bars may go away)."
+o["value"]["presets"] = [{"value": 1, "label_zh": "1（尝试去掉 4:3 黑边）", "label_en": "1 (try removing 4:3 bars)"},
+                         {"value": 1.59, "label_zh": "1.59（游戏默认）", "label_en": "1.59 (game default)"}]
+add_note(o, LB_ZH + "它和被锁定的 mat_letterbox_aspect_goal 是一组，而且没有被锁定（CLIENTCMD_CAN_EXECUTE），看起来是旧 threshold 的接班人。"
+            "效果是按名称、默认值和范围推断的，没有找到实测；最小只能设到 1，设 0 会被压回 1。",
+         LB_EN + " It pairs with the locked mat_letterbox_aspect_goal and is not locked (CLIENTCMD_CAN_EXECUTE), so it looks like the successor of the old threshold. "
+                 "The effect is inferred from the name, default and range; no test found. The minimum is 1, so 0 gets clamped to 1.")
+o = opt("+mat_no_stretching")
+o["sources"].append("ea_forum_center_aspect")
+o["name_zh"], o["name_en"] = "禁止拉伸画面（mat_no_stretching）", "Never stretch (mat_no_stretching)"
+o["description_zh"] = "设为 1 时画面永远不拉伸，按游戏分辨率加上下或左右黑边。2025-03 补丁说明里加的启动参数。"
+o["description_en"] = "When 1, the picture is never stretched; it always letterboxes or pillarboxes to the game resolution. Added as a launch argument in the March 2025 patch notes."
+o["value"] = {"kind": "enum", "choices": [{"value": 0, "label_zh": "0（默认，允许拉伸）", "label_en": "0 (default, stretching allowed)"},
+                                          {"value": 1, "label_zh": "1（永不拉伸，加黑边）", "label_en": "1 (never stretch, add bars)"}]}
+add_note(o, "据 EA 论坛玩家引用的 2025-03 补丁说明：“+mat_no_stretching 1 会阻止所有分辨率拉伸，总是按游戏分辨率加黑边”。和拉伸屏正好相反，想要拉伸就别加。有玩家报告换成 DX12 后不生效。",
+         "Per the March 2025 patch note quoted on the EA forum: '+mat_no_stretching 1 prevents all resolution stretching and always letterboxes or pillarboxes'. The opposite of stretched res, so leave it out if you want stretching. One player reports it doesn't work since DX12.")
+o = opt("+mat_wide_pillarbox")
+o["description_zh"] = "推测：超宽屏（比如 21:9）时是否左右加黑边，默认 1。没有找到公开资料。"
+o["description_en"] = "Inferred: whether to pillarbox (side bars) on ultrawide screens such as 21:9; default 1. No public documentation found."
+
 o = opt("+showfps_enabled")
 o["ui_tier"] = "advanced"
 o["value"] = {"kind": "enum", "choices": [{"value": 0, "label_zh": "关", "label_en": "Off"}, {"value": 1, "label_zh": "开", "label_en": "On"}]}
@@ -176,7 +228,8 @@ d["sources"].append({"id": "popular_survey", "type": "community", "publisher": "
     "title": "常用启动项排序依据：ProSettings、GamersDecide、PositionIsEverything 的启动项榜单，EA 论坛启动项讨论帖，B 站 APEX CFG 启动项专栏",
     "url": "https://prosettings.net/blog/best-apex-legends-launch-commands/", "date": "2026-12-03"})
 POPULAR = ["-novid", "+fps_max", "-fullscreen", "-high", "+cl_fovScale", "+exec", "+cl_showfps",
-           "-no_render_on_input_thread", "+lobby_max_fps", "+miles_language", "+reticle_color"]
+           "-no_render_on_input_thread", "+lobby_max_fps", "+miles_language", "+reticle_color",
+           "+mat_letterbox_aspect_goal", "+mat_letterbox_aspect_min"]
 for i, f in enumerate(POPULAR, 1):
     o = opt(f)
     assert o["ui_tier"] in ("basic", "advanced"), f
