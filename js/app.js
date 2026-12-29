@@ -702,6 +702,8 @@
     $("copyBtn").addEventListener("click", copyOutput);
     $("clearBtn").addEventListener("click", function () {
       resetSteamRead();
+      // Empty the box too: pasting the same text again must count as a change and re-import.
+      $("importText").value = "";
       state.selected = {}; flash = null; importReport = null; save(); renderAll();
     });
     if (window.APEX_READ_STEAM) {

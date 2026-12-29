@@ -10,7 +10,7 @@
 
 **在线使用**：直接打开 https://megaweed.github.io/APEX-launch-option-tool/ ，在浏览器里用，不用下载。
 
-- **Windows 原生版** `ApexLaunchHelper.Native.exe` 适用于 Windows 10/11 x64。单文件运行，无需另装 WebView2、.NET 或 VC++ 运行库。[界面预览](docs/screenshots/native-zh.png) · [构建说明](desktop/BUILD.md)
+- **Windows 原生版** `ApexLaunchHelper.Native.exe` 适用于 Windows 10/11 x64。从 v1.4.0 起可从 [Releases](https://github.com/MegaWeed/APEX-launch-option-tool/releases/latest) 下载，也可自行构建。单文件运行，无需另装 WebView2、.NET 或 VC++ 运行库。[界面预览](docs/screenshots/native-zh.png) · [构建说明](desktop/BUILD.md)
 - **原桌面版** `ApexLaunchHelper.exe` 可从 [Releases](https://github.com/MegaWeed/APEX-launch-option-tool/releases/latest) 下载，需要 [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。
 - 两个 EXE 可以放在同一目录对照使用。原生版将选择、语言和主题独立保存在 `.storage/native.json`，首次运行不会导入原桌面版的设置。
 - 未签名的 EXE 首次运行时可能触发 Windows 安全提示，请确认文件来源。
