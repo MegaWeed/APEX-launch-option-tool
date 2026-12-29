@@ -10,7 +10,7 @@ A launch-option picker for **Apex Legends on Steam**. Select option cards, set a
 
 **Use online**: open https://megaweed.github.io/APEX-launch-option-tool/ in your browser. Nothing to download.
 
-- **Native Windows** — [Build](desktop/BUILD.md) `ApexLaunchHelper.Native.exe` for Windows 10/11 x64. The single executable requires no separate WebView2, .NET or Visual C++ runtime installation. [Preview the native interface](docs/screenshots/native-zh.png).
+- **Native Windows** — Get `ApexLaunchHelper.Native.exe` for Windows 10/11 x64 from [Releases](https://github.com/MegaWeed/APEX-launch-option-tool/releases/latest) (v1.4.0 and later), or [build it yourself](desktop/BUILD.md). The single executable requires no separate WebView2, .NET or Visual C++ runtime installation. [Preview the native interface](docs/screenshots/native-zh.png).
 - **Original desktop app** — Get `ApexLaunchHelper.exe` from [Releases](https://github.com/MegaWeed/APEX-launch-option-tool/releases/latest). It requires the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
 - Both executables can share a folder. The native app stores selections, language and theme separately in `.storage/native.json` and starts without importing the original app’s preferences.
 - Windows may warn about unsigned executables on first launch. Check the source of the file before running it.
