@@ -43,6 +43,7 @@
           <button id="clearBtn" type="button"></button>
         </div>
         <p id="copyMsg" class="warn small" role="status"></p>
+        <div id="optionNotice" class="small" role="status"></div>
         <div id="invalid" class="warn small"></div>
         <h3 id="howTitle"></h3>
         <ol id="howSteps" class="small"></ol>
@@ -50,14 +51,21 @@
       </div>
 
       <div class="panel">
-        <h2 id="importTitle"></h2>
+        <div class="import-head">
+          <h2 id="importTitle"></h2>
+          <button id="steamRead" type="button" hidden></button>
+        </div>
         <p id="importHint" class="muted small"></p>
-        <textarea id="importText" rows="3" spellcheck="false"></textarea>
-        <div class="btn-row"><button id="importBtn" type="button"></button></div>
-        <div id="importReport"></div>
+        <p id="steamStatus" class="small" role="status"></p>
+        <textarea id="importText" rows="3" spellcheck="false" aria-labelledby="importTitle" aria-describedby="importHint"></textarea>
+        <div id="importReport" aria-live="polite"></div>
       </div>
     </aside>
   </main>
+
+  <dialog id="optionDialog" aria-labelledby="dialogTitle">
+    <form id="optionForm" novalidate></form>
+  </dialog>
 
   <footer class="footer small muted">
     <p id="footerData"></p>

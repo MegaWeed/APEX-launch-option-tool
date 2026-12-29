@@ -10,37 +10,38 @@
 
 ## 中文
 
-一个给 **Steam 版 Apex Legends** 用的启动项选择工具。在菜单里勾选想要的启动项，填好参数（比如 `+fps_max` 填 `60`），然后一键复制，粘贴到 Steam 的“启动选项”里就行。
+一个给 **Steam 版 Apex Legends** 用的启动项选择工具。点击卡片选择启动项，按需填写参数（比如 `+fps_max` 填 `60`），然后一键复制，粘贴到 Steam 的“启动选项”里就行。
 
 ### 下载
 
 **在线使用**：直接打开 https://megaweed.github.io/APEX-launch-option-tool/ ，在浏览器里用，不用下载。
 
-到 [Releases](https://github.com/MegaWeed/APEX-launch-option-tool/releases/latest) 下载 `ApexLaunchHelper.exe`，双击就能运行，不用安装。
-
-- 第一次运行时，Windows 可能提示“Windows 已保护你的电脑”。这是因为 exe 没有数字签名，点“更多信息”再点“仍要运行”即可。
-- 程序界面用的是 Windows 自带的 WebView2（Win10 / Win11 一般都有）。如果窗口打不开，请安装微软的 [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。
+- **Windows 原生版** `ApexLaunchHelper.Native.exe` 适用于 Windows 10/11 x64。单文件运行，无需另装 WebView2、.NET 或 VC++ 运行库。[界面预览](docs/screenshots/native-zh.png) · [构建说明](desktop/BUILD.md)
+- **原桌面版** `ApexLaunchHelper.exe` 可从 [Releases](https://github.com/MegaWeed/APEX-launch-option-tool/releases/latest) 下载，需要 [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。
+- 两个 EXE 可以放在同一目录对照使用。原生版将选择、语言和主题独立保存在 `.storage/native.json`，首次运行不会导入原桌面版的设置。
+- 未签名的 EXE 首次运行时可能触发 Windows 安全提示，请确认文件来源。
 - 不想用 exe 的话，下载源码后双击 `index.html`，在浏览器里用也一样。
 
 ### 功能
 
-- **勾选 + 填参数**：需要数值的选项会出现输入框，带取值范围检查和常用值按钮；有固定选项的直接下拉选择。
+- **分类卡片**：常用启动项排在最前，其余按功能分类。点击 `-novid` 等开关即可选中，再点一次取消。需要参数的启动项会弹出对话框，可手动填写或选择预设。再次点击已选卡片可修改或移除该项。
 - **中文 / English 一键切换**：每个选项的名称、说明、备注和风险提示都有两种语言。
-- **可信度标记**：每个选项都标明是“官方”“社区验证”“有争议”还是“未验证”，并附上资料来源。
+- **详细说明与来源**：参数对话框左侧用来设置参数，右侧可独立滚动查看说明和来源。窄屏下原生版用标签切换设置和说明，网页版将说明放在参数下方。开关卡片可通过右上角的 ⓘ 查看详情，鼠标悬停或键盘聚焦时显示该按钮。
 - **互斥检查**：例如全屏和窗口化只能选一个，会自动替换。
-- **导入已有启动项**：把你 Steam 里现有的启动项粘贴进来，能识别的自动勾选，已经失效、有风险或不属于 Apex 的参数会单独标出来。
+- **导入已有启动项**：粘贴 Steam 启动项后，点击输入框外或按 Tab，工具会自动勾选可用项。识别结果先列出失效参数，再列出其他需要检查的参数，最后显示已导入项。
+- **从 Steam 读取（仅 Windows EXE）**：登录 Steam 后，在“导入已有的启动项”旁点“从 Steam 读取”。工具会把当前账号保存在本机的 Apex 启动项填入输入框，并按上面的规则导入。已有选择会保留，同名项或互斥项以本次导入为准。若没有保存启动项或读取失败，原有内容保持不变。
 - **LiveAPI**：收录了 Respawn 官方文档里的全部 LiveAPI 参数，给直播、赛事数据工具用。
 - 你的选择和语言会自动保存，下次打开还在。
 
 ### 使用方法
 
-1. 在左侧勾选想要的启动项，需要的话填好数值。
+1. 点击想要的启动项卡片。如果弹出对话框，填写或选择参数后点“添加启动项”。点击对话框外部、点“取消”或按 Esc 可放弃本次编辑。
 2. 右侧会实时生成启动项文字，点“复制”。
 3. 打开 Steam 库，右键 Apex Legends，选“属性”，在“通用”页的“启动选项”里粘贴，关闭窗口即可。
 
 ### 安全说明
 
-- 这个工具**只生成文字**。它不会启动、读取或修改游戏，也不会碰游戏文件和游戏内存。
+- 这个工具只生成启动项文字，不会启动、读取或修改游戏。EXE 仅在点击“从 Steam 读取”时查询 Steam 安装位置和活动账号，从该账号的 `localconfig.vdf` 提取 Apex 启动项，不会写入 Steam 配置。网页端只支持手动粘贴。
 - 启动选项本身是 Steam 和 EA 提供的正常功能，EA 官方帮助页就教玩家在这里填 `+fps_max`。
 - 和反作弊、安全有关的参数（比如 `-insecure`）不提供勾选，导入时还会提醒你删掉。
 - 即便如此，各个启动项的实际效果没法保证，使用风险由你自己承担。
@@ -73,7 +74,7 @@
 ### 从源码运行或打包
 
 - 网页版：直接打开 `index.html`，不需要任何构建步骤。推送到 main 后，GitHub Pages 会自动更新在线版。
-- exe：用 [Neutralinojs](https://neutralino.js.org/) 打包，步骤见 [`desktop/BUILD.md`](desktop/BUILD.md)。
+- Windows：原生 C++ 版和 Neutralino 版的构建步骤见 [`desktop/BUILD.md`](desktop/BUILD.md)。
 
 ### 许可证
 
@@ -87,37 +88,38 @@
 
 ## English
 
-A launch-option picker for **Apex Legends on Steam**. Tick the options you want in a menu, fill in values (for example `+fps_max` → `60`), copy the result, and paste it into Steam's Launch Options.
+A launch-option picker for **Apex Legends on Steam**. Select option cards, set any values (for example `+fps_max` → `60`), copy the result, and paste it into Steam's Launch Options.
 
 ### Download
 
 **Use online**: open https://megaweed.github.io/APEX-launch-option-tool/ in your browser. Nothing to download.
 
-Get `ApexLaunchHelper.exe` from [Releases](https://github.com/MegaWeed/APEX-launch-option-tool/releases/latest) and double-click it. No install needed.
-
-- On first run Windows may show "Windows protected your PC" because the exe isn't code-signed. Click "More info", then "Run anyway".
-- The window uses Microsoft Edge WebView2, which ships with Windows 10/11. If it won't open, install the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
+- **Native Windows** — [Build](desktop/BUILD.md) `ApexLaunchHelper.Native.exe` for Windows 10/11 x64. The single executable requires no separate WebView2, .NET or Visual C++ runtime installation. [Preview the native interface](docs/screenshots/native-zh.png).
+- **Original desktop app** — Get `ApexLaunchHelper.exe` from [Releases](https://github.com/MegaWeed/APEX-launch-option-tool/releases/latest). It requires the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
+- Both executables can share a folder. The native app stores selections, language and theme separately in `.storage/native.json` and starts without importing the original app’s preferences.
+- Windows may warn about unsigned executables on first launch. Check the source of the file before running it.
 - Prefer not to run an exe? Download the source and open `index.html` in your browser. It works the same.
 
 ### Features
 
-- **Tick + fill in values**: options that take a value get an input box with range checks and common-value buttons; options with fixed choices use a drop-down.
+- **Option cards**: Popular options come first, with the rest grouped by function. Click a switch like `-novid` to turn it on or off. For options that take a value, enter it in the dialog or pick a preset. Click the card again to edit or remove it.
 - **One-click 中文 / English switch**: every option's name, description, notes and risk warning are in both languages.
-- **Confidence labels**: each option is marked Official, Community-verified, Disputed or Untested, with its sources.
+- **Details and sources**: Set values on the left and scroll through details and sources on the right. On narrow screens, the native app uses tabs and the web app shows details below the settings. For switches, hover over the card or focus it with the keyboard to reveal the ⓘ button.
 - **Conflict handling**: mutually exclusive options (e.g. fullscreen vs. windowed) are swapped automatically.
-- **Import**: paste your current Steam launch options; known ones are ticked, and dead, risky or non-Apex options are flagged.
+- **Import**: Paste your Steam launch options, then click outside the box or press Tab to import them automatically. The report lists obsolete options first, followed by other items that need attention, then imported options.
+- **Read from Steam (Windows EXE only)**: Sign in to Steam and click **Read from Steam** next to **Import existing launch options**. The app fills in the active account’s locally saved Apex options and imports them using the same rules. Existing selections stay in place unless an imported option replaces the same option or a conflicting one. An empty or failed read leaves your input and selections unchanged.
 - **LiveAPI**: every LiveAPI option from Respawn's official documentation, for streaming and tournament data tools.
 - Your selection and language are remembered between runs.
 
 ### How to use
 
-1. Tick the options you want on the left and fill in values if needed.
+1. Click an option card. If a dialog opens, enter or select a value and click **Add option**. To discard edits, click outside the dialog, click **Cancel**, or press Esc.
 2. The launch-option text is built on the right as you go. Click Copy.
 3. In your Steam Library, right-click Apex Legends → Properties → General → Launch Options, paste, and close the window.
 
 ### Safety
 
-- This tool **only builds text**. It never launches, reads or modifies the game, its files or its memory.
+- This tool generates text and never launches, reads or modifies the game. Only when you click **Read from Steam** does the EXE look up the Steam installation and active account and extract Apex launch options from that account’s `localconfig.vdf`. It never writes to Steam settings. The web version supports manual input only.
 - Launch options are a normal Steam/EA feature; EA's own help page tells players to put `+fps_max` there.
 - Anti-cheat or security related options (such as `-insecure`) can't be ticked, and the importer tells you to remove them.
 - Even so, no option's effect is guaranteed. Use at your own risk.
@@ -150,7 +152,7 @@ After a game update, regenerate the data with the scripts in `tools/`; the steps
 ### Run or build from source
 
 - Web version: open `index.html`. No build step. GitHub Pages updates the online version on every push to main.
-- exe: packaged with [Neutralinojs](https://neutralino.js.org/); see [`desktop/BUILD.md`](desktop/BUILD.md).
+- Windows builds for native C++ and Neutralino are documented in [`desktop/BUILD.md`](desktop/BUILD.md).
 
 ### License
 

@@ -13,7 +13,7 @@
   "enableNativeAPI": true,
   "tokenSecurity": "one-time",
   "logging": { "enabled": false, "writeToLogFile": false },
-  "nativeAllowList": ["app.exit", "os.open", "storage.getData", "storage.setData"],
+  "nativeAllowList": ["app.exit", "os.open", "os.execCommand", "filesystem.readFile", "storage.getData", "storage.setData"],
   "modes": {
     "window": {
       "title": "Apex 启动项助手 / Apex Launch Options Helper",

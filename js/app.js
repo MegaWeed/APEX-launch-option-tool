@@ -158,104 +158,139 @@
 
   // ---------- rendering ----------
   var $ = function (id) { return document.getElementById(id); };
-  var flash = null;   // transient notice under an option {flag, text}
+  var flash = null;
 
-  function badge(cls, text, title) {
-    return text ? el("span", { class: "badge " + cls, text: text, title: title || null }) : null;
+  function badge(cls, text) {
+    return text ? el("span", { class: "badge " + cls, text: text }) : null;
   }
 
   function sourceList(o) {
-    var ul = el("ul", { class: "sources" });
+    var list = el("ol", { class: "sources" });
     o.sources.forEach(function (id) {
       var s = srcById[id];
       if (!s) return;
       var label = s.publisher + (s.date ? " · " + s.date : "");
-      ul.appendChild(el("li", null, [
+      list.appendChild(el("li", null, [
         s.url ? el("a", { href: s.url, target: "_blank", rel: "noopener noreferrer", text: s.title }) : el("span", { text: s.title }),
-        el("span", { class: "muted", text: " · " + label })
+        el("span", { class: "source-meta muted", text: label })
       ]));
     });
-    return ul;
+    return list;
   }
 
-  function valueEditor(o) {
+  function appendNotes(notes, text) {
+    // Keep the labeled passages appended by runtime_merge.py together.
+    var parts = text.split(/(游戏自带说明（英文原文）：|运行时确认：|Engine help text: |Runtime check: )/);
+    var limit = state.lang === "zh" ? 70 : 170;
+    var paragraph = "";
+    parts[0].split(/(?<=。)|(?<=\. )(?=[A-Z0-9])/).forEach(function (sentence) {
+      if (paragraph && paragraph.length + sentence.length > limit) {
+        notes.appendChild(el("p", { text: paragraph.trim() }));
+        paragraph = "";
+      }
+      paragraph += sentence;
+    });
+    if (paragraph.trim()) notes.appendChild(el("p", { text: paragraph.trim() }));
+    for (var i = 1; i < parts.length; i += 2) {
+      notes.appendChild(el("p", null, [el("strong", { text: parts[i] }), parts[i + 1].trim()]));
+    }
+  }
+
+  function optionDetails(o) {
+    var details = el("section", { class: "option-details", "aria-labelledby": "detailsTitle", tabindex: "0" });
+    var notes = el("div", { class: "option-notes" }, [el("h3", { id: "detailsTitle", text: t("details") })]);
+    var text = L(o, "notes");
+    if (text) appendNotes(notes, text);
+    notes.appendChild(el("p", { class: "binary-note muted", text: o.found_in_steam_binary ? "✓ " + t("foundInBinary") : "✗ " + t("notInBinary") }));
+    details.appendChild(notes);
+    var sources = sourceList(o);
+    details.appendChild(el("section", { class: "option-sources" }, [
+      el("h3", null, [t("sources"), el("span", { class: "source-count", text: sources.childElementCount })]),
+      sources
+    ]));
+    return details;
+  }
+
+  function valueEditor(o, cur) {
     var v = o.value;
-    var cur = state.selected[o.flag];
-    var res = validate(o, cur);
-    var wrap = el("div", { class: "value" + (res.ok ? "" : " invalid") });
+    var wrap = el("div", { class: "value" });
     var inputId = "val-" + o.id;
     var label = el("label", { for: inputId, class: "sr-only", text: t("valueFor", { flag: o.flag }) });
-    var input;
-    function onInput(e) {
-      state.selected[o.flag] = e.target.value;
-      save();
-      var r = validate(o, e.target.value);
-      wrap.classList.toggle("invalid", !r.ok);
+    var input, updateReadout;
+    var msg = el("span", { id: "valueError", class: "msg", role: "status" });
+    function checkValue() {
+      var r = validate(o, input.value);
+      input.setAttribute("aria-invalid", String(!r.ok));
       msg.textContent = r.ok ? "" : r.msg;
-      renderOutput();
+      wrap.querySelectorAll(".preset").forEach(function (button) {
+        button.setAttribute("aria-pressed", String(button.value === r.value));
+      });
+      if (updateReadout) updateReadout();
+      return r;
+    }
+    function fill(value) {
+      input.value = value;
+      checkValue();
+      input.focus();
     }
     if (v.kind === "enum") {
-      input = el("select", { id: inputId, onchange: onInput });
-      if (cur === "" || cur == null) input.appendChild(el("option", { value: "", text: "—" }));
+      input = el("select", { id: inputId, onchange: checkValue });
+      input.appendChild(el("option", { value: "", text: "—" }));
       v.choices.forEach(function (c) {
-        var o2 = el("option", { value: String(c.value), text: String(c.value) + " · " + (c["label_" + state.lang] || c.label_zh) });
-        if (String(c.value) === String(cur)) o2.selected = true;
-        input.appendChild(o2);
+        input.appendChild(el("option", { value: String(c.value), text: c.value + " · " + L(c, "label") }));
       });
+      input.value = cur;
     } else {
       input = el("input", {
-        id: inputId, type: "text", inputmode: isNumeric(v.kind) ? "decimal" : null, class: v.quote ? "wide-in" : null,
-        value: cur == null ? "" : cur, autocomplete: "off", spellcheck: "false",
-        placeholder: v.default != null ? String(v.default) : (v.examples && v.examples.length ? String(v.examples[0]) : ""),
-        oninput: onInput
+        id: inputId, type: "text", inputmode: isNumeric(v.kind) && !v.special ? "decimal" : null,
+        value: cur, autocomplete: "off", spellcheck: "false", oninput: checkValue
       });
     }
+    input.setAttribute("aria-describedby", "valueHint valueError");
+    input.autofocus = true;
     var hints = [];
     if (v.min != null && v.max != null) hints.push(t("range", { min: v.min, max: v.max }));
     if (v.default != null && v.default !== "") hints.push(t("defaultIs", { v: v.default }));
     if (v.unit) hints.push(v.unit);
-    var msg = el("span", { class: "msg", role: "status", text: res.ok ? "" : res.msg });
-    var row = el("div", { class: "value-row" }, [label, input,
-      hints.length ? el("span", { class: "muted small", text: hints.join(" · ") }) : null]);
-    wrap.appendChild(row);
-    if (v.kind !== "enum" && v.examples && v.examples.length) {
-      var chips = el("div", { class: "chips" }, [el("span", { class: "muted small", text: t("examples") + colon() })]);
-      v.examples.forEach(function (ex) {
-        chips.appendChild(el("button", {
-          type: "button", class: "chip", text: String(ex),
-          onclick: function () { input.value = String(ex); onInput({ target: input }); input.focus(); }
-        }));
+    wrap.appendChild(el("div", { class: "value-row" }, [label, input,
+      el("span", { id: "valueHint", class: "muted small", text: hints.join(" · ") })]));
+    wrap.appendChild(msg);
+
+    if (v.kind !== "enum") {
+      var presets = new Map();
+      (v.presets || []).forEach(function (p) {
+        var label = L(p, "label");
+        presets.set(String(p.value), label.indexOf(String(p.value)) === 0 ? label : label + " · " + p.value);
       });
-      wrap.appendChild(chips);
-    }
-    if (v.presets && v.presets.length) {
-      var pc = el("div", { class: "chips" }, [el("span", { class: "muted small", text: t("presets") + colon() })]);
-      v.presets.forEach(function (p) {
-        pc.appendChild(el("button", {
-          type: "button", class: "chip", text: (p["label_" + state.lang] || p.label_zh) + " · " + p.value,
-          onclick: function () { input.value = String(p.value); onInput({ target: input }); input.focus(); }
-        }));
+      (v.examples || []).concat([v.default, v.suggest], Object.keys(v.special || {})).forEach(function (value) {
+        if (value == null || value === "" || presets.has(String(value)) || !validate(o, value).ok) return;
+        presets.set(String(value), String(value));
       });
-      wrap.appendChild(pc);
+      if (presets.size) {
+        var chips = el("div", { class: "chips" }, [el("span", { class: "muted small", text: t("presets") })]);
+        presets.forEach(function (text, value) {
+          chips.appendChild(el("button", { type: "button", class: "chip preset", text: text, value: value,
+            "aria-pressed": "false", onclick: function () { fill(value); } }));
+        });
+        wrap.appendChild(chips);
+      }
     }
     if (v.fov_formula) {
       var ff = v.fov_formula;
       var readout = el("span", { class: "muted small fov-readout" });
-      var updateReadout = function () {
+      updateReadout = function () {
         var m = parseFloat(input.value);
         readout.textContent = isFinite(m) ? t("fovNow", { v: ((ff.c * m - ff.b) / ff.a).toFixed(1) }) : "";
       };
       var fovIn = el("input", { type: "text", inputmode: "decimal", class: "fov-in", placeholder: "120",
         autocomplete: "off", "aria-label": t("fovCalc") });
-      var apply = function () {
+      function apply() {
         var f = parseFloat(fovIn.value);
-        if (!isFinite(f)) return;
-        input.value = String(Math.round((ff.a * f + ff.b) / ff.c * 100000) / 100000);
-        onInput({ target: input }); updateReadout();
-      };
-      fovIn.addEventListener("keydown", function (e) { if (e.key === "Enter") apply(); });
-      input.addEventListener("input", updateReadout);
-      wrap.addEventListener("click", function (e) { if (e.target.classList && e.target.classList.contains("chip")) updateReadout(); });
+        if (isFinite(f)) fill(String(Math.round((ff.a * f + ff.b) / ff.c * 100000) / 100000));
+      }
+      fovIn.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); apply(); }
+      });
       wrap.appendChild(el("div", { class: "chips fov-calc" }, [
         el("span", { class: "muted small", text: t("fovCalc") + colon() }), fovIn, el("span", { class: "muted small", text: "FOV" }),
         el("button", { type: "button", class: "chip", text: t("fovApply"), onclick: apply }), readout]));
@@ -267,51 +302,92 @@
       Object.keys(special).forEach(function (k) { sp.appendChild(el("li", null, [el("code", { text: k }), " — " + special[k]])); });
       wrap.appendChild(sp);
     }
-    wrap.appendChild(msg);
-    return wrap;
+    if (cur !== "") checkValue();
+    return { element: wrap, input: input, check: checkValue };
   }
 
-  function optionCard(o, readonly) {
-    var selected = Object.prototype.hasOwnProperty.call(state.selected, o.flag);
-    var card = el("article", {
-      class: "opt tier-" + o.ui_tier + (selected ? " selected" : "") + (readonly ? " readonly" : ""),
-      id: "opt-" + o.id
-    });
-    var checkboxId = "chk-" + o.id;
-    var head = el(readonly ? "div" : "label", { class: "opt-head", for: readonly ? null : checkboxId });
-    if (!readonly) {
-      head.appendChild(el("input", {
-        type: "checkbox", id: checkboxId, checked: selected,
-        onchange: function (e) { toggle(o, e.target.checked); }
-      }));
-    }
-    var nameText = L(o, "name");
-    head.appendChild(el("span", { class: "opt-title" }, [
-      el("code", { class: "flag", text: o.flag }),
-      nameText !== o.flag ? el("span", { class: "name", text: nameText }) : null
+  function openOption(o, edit) {
+    var dialog = $("optionDialog"), form = $("optionForm");
+    var selected = state.selected.hasOwnProperty(o.flag);
+    var name = L(o, "name");
+    dialog.classList.toggle("editing", edit);
+    form.textContent = "";
+    var settings = el("div", { class: "option-settings" });
+    settings.appendChild(el("h2", { id: "dialogTitle" }, [
+      el("code", { text: o.flag }), name !== o.flag ? el("span", { text: name }) : null
     ]));
-    head.appendChild(el("span", { class: "badges" }, [
+    settings.appendChild(el("div", { class: "badges" }, [
       badge("st-" + o.status, I18N[state.lang].status[o.status]),
       o.ui_tier === "expert" ? badge("tier-expert", I18N[state.lang].tier.expert) : null,
       badge("risk-" + o.risk.level, I18N[state.lang].risk[o.risk.level])
     ]));
-    card.appendChild(head);
-    card.appendChild(el("p", { class: "desc", text: L(o, "description") }));
+    settings.appendChild(el("p", { class: "description", text: L(o, "description") }));
+    if (o.ui_tier === "expert") settings.appendChild(el("p", { class: "warn small", text: t("expertWarn") }));
+    var risk = L(o.risk, "note");
+    if (risk) settings.appendChild(el("p", { class: "warn small", text: risk }));
 
-    if (flash && flash.flag === o.flag) card.appendChild(el("p", { class: "flash", role: "status", text: flash.text }));
-    if (selected && o.ui_tier === "expert") card.appendChild(el("p", { class: "warn small", text: t("expertWarn") }));
-    if (selected && o.value && o.value.kind !== "none") card.appendChild(valueEditor(o));
+    var editor;
+    if (edit) {
+      var v = o.value;
+      var initial = selected ? state.selected[o.flag] : (v.suggest != null ? v.suggest : v.default);
+      editor = valueEditor(o, initial == null ? "" : String(initial));
+      settings.appendChild(editor.element);
+    }
+    form.appendChild(settings);
+    form.appendChild(optionDetails(o));
 
-    var det = el("details", { class: "more" });
-    det.appendChild(el("summary", { text: t("details") }));
-    var notes = L(o, "notes");
-    if (notes) det.appendChild(el("p", null, [el("strong", { text: t("notes") + colon() }), notes]));
-    var rn = o.risk["note_" + state.lang] || o.risk.note_zh;
-    if (rn) det.appendChild(el("p", { class: "risk-text" }, [el("strong", { text: t("riskNote") + colon() }), rn]));
-    det.appendChild(el("p", { class: "muted small", text: o.found_in_steam_binary ? "✓ " + t("foundInBinary") : "✗ " + t("notInBinary") }));
-    det.appendChild(el("p", null, [el("strong", { text: t("sources") + colon() })]));
-    det.appendChild(sourceList(o));
-    card.appendChild(det);
+    var actions = el("div", { class: "btn-row dialog-actions" });
+    if (edit && selected) {
+      actions.appendChild(el("button", { type: "button", class: "remove", text: t("removeOption"),
+        onclick: function () { dialog.close(); toggle(o, false); } }));
+    }
+    actions.appendChild(el("button", { type: "button", text: t(edit ? "cancel" : "close"),
+      onclick: function () { dialog.close(); } }));
+    if (edit) actions.appendChild(el("button", { type: "submit", class: "primary", text: t(selected ? "saveOption" : "addOption") }));
+    form.appendChild(actions);
+    form.onsubmit = function (e) {
+      e.preventDefault();
+      if (!editor) return;
+      var result = editor.check();
+      if (!result.ok) { editor.input.focus(); return; }
+      dialog.close();
+      toggle(o, true, result.value);
+    };
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    if (editor && editor.input.tagName === "INPUT") editor.input.select();
+  }
+
+  function optionCard(o, readonly) {
+    var selected = state.selected.hasOwnProperty(o.flag);
+    var needsValue = o.value && o.value.kind !== "none";
+    var description = L(o, "description");
+    var brief = description.match(/^.*?(?:。|\.(?=\s+[A-Z])|$)/)[0];
+    var card = el("article", {
+      class: "opt" + (selected ? " selected" : "") + (readonly ? " readonly" : ""),
+      id: "opt-" + o.id
+    });
+    var main = el("button", {
+      type: "button", class: "opt-main", id: "chk-" + o.id,
+      "aria-pressed": readonly ? null : String(selected),
+      "aria-haspopup": readonly || needsValue ? "dialog" : null,
+      title: description,
+      onclick: function () {
+        if (readonly || needsValue) openOption(o, !readonly);
+        else toggle(o, !state.selected.hasOwnProperty(o.flag));
+      }
+    }, [
+      el("code", { class: "flag", text: o.flag }),
+      el("span", { class: "desc", text: brief })
+    ]);
+    card.appendChild(main);
+    if (!readonly && !needsValue) {
+      card.appendChild(el("button", {
+        type: "button", class: "info-btn", text: "i", title: t("details"),
+        "aria-label": o.flag + " · " + t("details"), "aria-haspopup": "dialog",
+        onclick: function () { openOption(o, false); }
+      }));
+    }
     return card;
   }
 
@@ -349,7 +425,7 @@
       if (ref && !bannerShown) { list.appendChild(el("p", { class: "ref-banner", text: t("referenceBanner") })); bannerShown = true; }
       var c = catName[k.replace("ref:", "")];
       var sec = el("section", { class: "cat" + (ref ? " ref" : "") }, [
-        el("h2", { text: c["name_" + state.lang] || c.name_zh }),
+        el("h2", null, [L(c, "name"), el("span", { class: "cat-count", text: groups[k].length })]),
         el("div", { class: "cards" }, groups[k].map(function (o) { return optionCard(o, ref); }))
       ]);
       list.appendChild(sec);
@@ -363,6 +439,17 @@
     box.placeholder = t("outputEmpty");
     $("count").textContent = t("selectedCount", { n: out.count });
     $("copyBtn").disabled = !out.text;
+    var notice = $("optionNotice");
+    notice.textContent = flash || "";
+    var selected = Object.keys(state.selected).map(function (f) { return byFlag[f.toLowerCase()]; });
+    if (selected.some(function (o) { return o.ui_tier === "expert"; })) {
+      notice.appendChild(el("p", { class: "warn", text: t("expertWarn") }));
+    }
+    selected.forEach(function (o) {
+      if (o.risk.level !== "low" && L(o.risk, "note")) {
+        notice.appendChild(el("p", { class: "warn", text: o.flag + colon() + L(o.risk, "note") }));
+      }
+    });
     var inv = $("invalid");
     inv.textContent = "";
     if (out.invalid.length) {
@@ -395,7 +482,7 @@
     $("importTitle").textContent = t("importTitle");
     $("importHint").textContent = t("importHint");
     $("importText").placeholder = t("importPlaceholder");
-    $("importBtn").textContent = t("importBtn");
+    renderSteamRead();
     var scan = DATA.binary_scan || {};
     var build = (scan.build || "").replace(/^[^：:]*[：:]/, "").split("（")[0].trim();
     $("footerData").textContent = t("footerData", {
@@ -410,31 +497,26 @@
   function renderAll() { renderStatic(); renderList(); renderOutput(); renderImportReport(); }
 
   // ---------- actions ----------
-  function toggle(o, on) {
+  function toggle(o, on, value) {
     flash = null;
     if (on) {
       if (o.exclusive_group) {
         DATA.options.forEach(function (x) {
           if (x !== o && x.exclusive_group === o.exclusive_group && state.selected.hasOwnProperty(x.flag)) {
             delete state.selected[x.flag];
-            flash = { flag: o.flag, text: t("exclusiveSwapped", { old: x.flag, "new": o.flag }) };
+            flash = t("exclusiveSwapped", { old: x.flag, "new": o.flag });
           }
         });
       }
-      var v = o.value || { kind: "none" };
-      // Pre-fill: a suggested value (e.g. 1 for "enable") beats the game's default.
-      var pre = v.suggest != null ? v.suggest : v.default;
-      state.selected[o.flag] = v.kind === "none" || pre == null ? "" : String(pre);
+      state.selected[o.flag] = value == null ? "" : value;
     } else {
       delete state.selected[o.flag];
     }
     save();
-    var y = window.scrollY;
     renderList();
     renderOutput();
-    window.scrollTo(0, y);
-    var input = document.getElementById("val-" + o.id);
-    if (on && input && input.tagName === "INPUT" && !input.value) input.focus({ preventScroll: true });
+    var card = $("chk-" + o.id);
+    (card || $("chkOnlySelected")).focus({ preventScroll: true });
   }
 
   function copyOutput() {
@@ -460,6 +542,44 @@
   }
 
   // ---------- import ----------
+  var steamStatus = "";
+  var steamRequest = 0;
+  function renderSteamRead() {
+    if (!window.APEX_READ_STEAM) return;
+    var btn = $("steamRead");
+    btn.hidden = false;
+    btn.disabled = steamStatus === "steamReading";
+    btn.textContent = t(btn.disabled ? "steamReading" : "steamRead");
+    $("steamStatus").textContent = steamStatus && !btn.disabled ? t(steamStatus) : "";
+    $("steamStatus").classList.toggle("warn", !!steamStatus && steamStatus !== "steamLoaded");
+  }
+
+  async function readSteam() {
+    var request = ++steamRequest;
+    steamStatus = "steamReading";
+    renderSteamRead();
+    var result;
+    try {
+      result = await window.APEX_READ_STEAM();
+    } catch (e) {
+      result = { status: "steamFailed" };
+    }
+    // Ignore a late response after a manual edit or Clear.
+    if (request !== steamRequest) return;
+    steamStatus = result.status;
+    renderSteamRead();
+    if (result.status === "steamLoaded") {
+      $("importText").value = result.text;
+      doImport(result.text);
+    }
+  }
+
+  function resetSteamRead() {
+    steamRequest++;
+    steamStatus = "";
+    renderSteamRead();
+  }
+
   var importReport = null;   // [{kind, flag, value, note}]
 
   function tokenize(s) {
@@ -469,8 +589,13 @@
   }
   function isFlag(tok) { return /^[-+][A-Za-z_]/.test(tok); }
 
-  function doImport() {
-    var toks = tokenize($("importText").value || "");
+  function doImport(text) {
+    if (!text.trim()) {
+      importReport = null;
+      renderImportReport();
+      return;
+    }
+    var toks = tokenize(text);
     var report = [];
     for (var i = 0; i < toks.length; i++) {
       var tok = toks[i];
@@ -510,9 +635,24 @@
       var r = validate(o, state.selected[o.flag]);
       report.push({ kind: r.ok ? "ok" : "badvalue", flag: o.flag, value: takesValue ? val : null, o: o });
     }
-    importReport = report;
+    // Sort only the report. Mutually exclusive options must be applied in input order.
+    function priority(r) { return r.kind === "dead" ? 0 : r.kind === "ok" ? 2 : 1; }
+    importReport = report.sort(function (a, b) { return priority(a) - priority(b); });
+    flash = null;
     save();
-    renderAll();
+    $("chkExpert").checked = state.showExpert;
+    renderOutput();
+    renderImportReport();
+
+    // A click on an option blurs the textarea before the card gets its click.
+    // Keep the target in place until release. toggle() may already redraw the list.
+    var list = $("list"), first = list.firstChild;
+    function refreshList() {
+      if (list.firstChild !== first) return;
+      if (list.matches(":active")) requestAnimationFrame(refreshList);
+      else renderList();
+    }
+    refreshList();
   }
 
   function renderImportReport() {
@@ -538,6 +678,20 @@
 
   // ---------- wire up ----------
   document.addEventListener("DOMContentLoaded", function () {
+    var dialog = $("optionDialog");
+    var startedOutside = false;
+    function onBackdrop(e) {
+      if (e.target !== dialog) return false;
+      var rect = dialog.getBoundingClientRect();
+      return e.clientX < rect.left || e.clientX >= rect.right || e.clientY < rect.top || e.clientY >= rect.bottom;
+    }
+    // A drag from the editor or a scrollbar can end on the backdrop.
+    dialog.addEventListener("pointerdown", function (e) { startedOutside = onBackdrop(e); });
+    dialog.addEventListener("click", function (e) {
+      if (startedOutside && onBackdrop(e)) dialog.close();
+      startedOutside = false;
+    });
+
     $("langBtn").addEventListener("click", function () {
       state.lang = state.lang === "zh" ? "en" : "zh"; flash = null; save(); renderAll();
     });
@@ -547,9 +701,15 @@
     $("chkOnlySelected").addEventListener("change", function (e) { state.onlySelected = e.target.checked; renderList(); });
     $("copyBtn").addEventListener("click", copyOutput);
     $("clearBtn").addEventListener("click", function () {
+      resetSteamRead();
       state.selected = {}; flash = null; importReport = null; save(); renderAll();
     });
-    $("importBtn").addEventListener("click", doImport);
+    if (window.APEX_READ_STEAM) {
+      $("steamRead").addEventListener("click", readSteam);
+      $("importText").addEventListener("input", resetSteamRead);
+    }
+    // Textareas fire change on focus loss only when the user edited the text.
+    $("importText").addEventListener("change", function (e) { doImport(e.target.value); });
     // The desktop build may need to load its saved file first (window.APEX_BOOT is a promise).
     Promise.resolve(window.APEX_BOOT).catch(function () { /* start fresh */ }).then(function () {
       loadSaved();
